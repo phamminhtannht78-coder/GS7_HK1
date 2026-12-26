@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL SUCCESS 7- NHT SCHOOL-DEC 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f4f6fb;
+      --card-bg: #ffffff;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #eef2ff 0%, #f4f6fb 48%, #ecfdf5 100%);
+      color: var(--ink-main);
+      overflow-x: hidden;
+    }
+    .glass-header {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #047857 100%);
+    }
+    .explanation-drawer {
+      border-left: 4px solid #4f46e5;
+    }
+    .option-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.22);
+    }
+    .sticky-hud {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.92);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .hl-under {
+      color: #e11d48;
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-color: #e11d48;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+    }
+    .option-btn.opt-correct .hl-under {
+      color: #065f46;
+      text-decoration-color: #059669;
+    }
+    .option-btn.opt-wrong .hl-under {
+      color: #9f1239;
+      text-decoration-color: #e11d48;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Banner -->
+  <header class="glass-header text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>UBND Phường Tân Hưng • Trường THCS Nguyễn Hữu Thọ</span>
+            <span class="opacity-75">• 2026–2027</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            GLOBAL SUCCESS 7- NHT SCHOOL-DEC 2026
+          </h1>
+          <p class="text-indigo-100 text-sm mt-1">
+            6 đề mở rộng (Đề A – Đề F • 240 câu) • Phiên âm IPA, dịch nghĩa A/B/C/D, giải thích chọn &amp; loại trừ ngay dưới từng câu
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="soundToggleBtn"
+            type="button"
+            onclick="toggleSound()"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 transition flex items-center gap-2"
+            aria-pressed="true"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">Âm thanh: Bật</span>
+          </button>
+          <button
+            type="button"
+            onclick="resetProgress()"
+            class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow transition"
+          >
+            ↺ Đặt lại tiến độ
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky HUD & Controls -->
+  <section class="sticky-hud sticky top-0 z-30 border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <!-- Live HUD -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-center">
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-indigo-600">Điểm XP</div>
+          <div id="hudScore" class="text-lg font-extrabold text-indigo-950">0</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-amber-700">Chuỗi đúng</div>
+          <div id="hudStreak" class="text-lg font-extrabold text-amber-900">0 🔥</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-emerald-700">Độ chính xác</div>
+          <div id="hudAccuracy" class="text-lg font-extrabold text-emerald-900">0%</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-semibold uppercase text-slate-600">Đã làm</div>
+          <div id="hudAnswered" class="text-lg font-extrabold text-slate-900">0 / 0</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-xl px-3 py-2">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+            <span>Tiến độ</span>
+            <span id="hudProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tabs & Mode Buttons -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+        <div id="examTabs" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            id="modePlayBtn"
+            type="button"
+            onclick="setMode('play')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition"
+          >
+            🎮 Chơi tương tác
+          </button>
+          <button
+            id="modeStudyBtn"
+            type="button"
+            onclick="setMode('study')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition"
+          >
+            📖 Chế độ học (Mở sẵn giải thích)
+          </button>
+          <button
+            id="toggleAllExpBtn"
+            type="button"
+            onclick="toggleAllExplanations()"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+          >
+            ↕ Mở/Thu gọn tất cả giải thích
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Filter & Search -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div id="sectionFilters" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+        <div class="relative w-full md:w-72 shrink-0">
+          <input
+            id="searchInput"
+            type="search"
+            oninput="handleSearch(this.value)"
+            placeholder="Tìm từ vựng, ngữ pháp, câu hỏi..."
+            class="w-full px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast / Message Box (replaces alert) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div id="examSummaryCard" class="mb-5 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"></div>
+    <div id="questionsContainer" class="space-y-5"></div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <div>
+        <strong class="text-white">GLOBAL SUCCESS 7- NHT SCHOOL-DEC 2026</strong> — Trường THCS Nguyễn Hữu Thọ • Bộ 6 đề A, B, C, D, E, F (240 câu)
+      </div>
+      <div class="text-slate-400">
+        Hỗ trợ học tập song ngữ Anh–Việt • Có phiên âm IPA &amp; phân tích đáp án chi tiết
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        try {
+          if (!ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            ctx = new AudioContext();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          return ctx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, gainVal = 0.12) {
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + duration + 0.03);
+        } catch (e) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (val) => { enabled = Boolean(val); },
+        correct: (streak = 1) => {
+          playTone(523.25, 0.12, 'triangle', 0, 0.13);
+          playTone(659.25, 0.14, 'triangle', 0.08, 0.13);
+          if (streak >= 3) {
+            playTone(783.99, 0.22, 'sine', 0.16, 0.15);
+          }
+        },
+        wrong: () => {
+          playTone(260, 0.16, 'sawtooth', 0, 0.09);
+          playTone(195, 0.24, 'sawtooth', 0.12, 0.09);
+        },
+        click: () => playTone(440, 0.06, 'sine', 0, 0.05)
+      };
+    })();
+
+    // =========================================================================
+    // 2. INLINE SVG SIGN GRAPHICS (FOR VI. SIGN QUESTIONS)
+    // =========================================================================
+    function renderSignSVG(signType) {
+      const svgs = {
+        no_entry_a: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo cấm đi vào">
+            <circle cx="60" cy="60" r="54" fill="#dc2626" stroke="#1e293b" stroke-width="4"/>
+            <rect x="22" y="49" width="76" height="22" rx="4" fill="#ffffff"/>
+          </svg>`,
+        no_feeding_b: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo cấm cho chim ăn">
+            <circle cx="60" cy="60" r="53" fill="#ffffff" stroke="#dc2626" stroke-width="9"/>
+            <path d="M24 52 C34 49, 43 53, 50 60 L44 65 C37 61, 30 61, 22 63 Z" fill="#0f172a"/>
+            <path d="M68 62 C72 52, 83 48, 91 53 L98 56 L91 60 C91 69, 84 75, 75 76 L73 87 L68 87 L70 75 Z" fill="#0f172a"/>
+            <circle cx="85" cy="56" r="2" fill="#ffffff"/>
+            <circle cx="52" cy="76" r="2.2" fill="#0f172a"/>
+            <circle cx="58" cy="80" r="2.2" fill="#0f172a"/>
+            <circle cx="63" cy="75" r="2.2" fill="#0f172a"/>
+            <line x1="24" y1="24" x2="96" y2="96" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+          </svg>`,
+        no_parking_c: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo cấm đỗ xe">
+            <circle cx="60" cy="60" r="53" fill="#ffffff" stroke="#dc2626" stroke-width="9"/>
+            <text x="60" y="84" text-anchor="middle" font-size="64" font-weight="900" fill="#1e3a8a" font-family="Inter, sans-serif">P</text>
+            <line x1="24" y1="24" x2="96" y2="96" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+          </svg>`,
+        silence_d: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo giữ yên lặng trong thư viện">
+            <circle cx="60" cy="60" r="54" fill="#1e3a8a" stroke="#0f172a" stroke-width="4"/>
+            <text x="60" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SILENCE</text>
+            <text x="60" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0" font-family="Inter, sans-serif">IN THE</text>
+            <text x="60" y="85" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">LIBRARY</text>
+          </svg>`,
+        safety_e: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo an toàn trước tiên và đúng giờ">
+            <circle cx="60" cy="60" r="54" fill="#15803d" stroke="#14532d" stroke-width="4"/>
+            <text x="60" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SAFETY</text>
+            <text x="60" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">FIRST</text>
+            <text x="60" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#dcfce7" font-family="Inter, sans-serif">ON TIME</text>
+          </svg>`,
+        no_littering_f: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Biển báo cấm xả rác">
+            <circle cx="60" cy="60" r="53" fill="#ffffff" stroke="#dc2626" stroke-width="9"/>
+            <text x="60" y="54" text-anchor="middle" font-size="17" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif">NO</text>
+            <text x="60" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif">LITTERING</text>
+            <line x1="24" y1="24" x2="96" y2="96" stroke="#dc2626" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+          </svg>`
+      };
+      return svgs[signType] || '';
+    }
+
+    // =========================================================================
+    // 3. SECTIONS TAXONOMY
+    // =========================================================================
+    const SECTIONS = [
+      { id: 'ALL', label: 'Tất cả' },
+      { id: 'I', label: 'I. Phát âm' },
+      { id: 'II', label: 'II. Trắc nghiệm' },
+      { id: 'III', label: 'III. Tìm lỗi sai' },
+      { id: 'IV', label: 'IV. Đọc hiểu' },
+      { id: 'V', label: 'V. Nâng cao' },
+      { id: 'VI', label: 'VI. Biển báo/Thông báo' },
+      { id: 'VII', label: 'VII. Điền từ' },
+      { id: 'VIII', label: 'VIII. Word Form' },
+      { id: 'IX', label: 'IX. Từ điển' },
+      { id: 'X', label: 'X. Viết lại câu' }
+    ];
+
+    // =========================================================================
+    // 4. COMPLETE 6-EXAM DATASET (240 QUESTIONS: ĐỀ A, B, C, D, E, F)
+    // =========================================================================
+    const EXAMS_META = {
+      A: { title: 'Đề A', subtitle: 'Giao thông, Sức khỏe, Cộng đồng & Từ vựng mở rộng', focus: 'Phát âm, mạo từ, động từ khuyết thiếu, biển báo, word form & từ điển (vary)' },
+      B: { title: 'Đề B', subtitle: 'Sở thích, Tình nguyện, Môi trường & Trọng âm', focus: 'Đuôi -ed/nguyên âm, trọng âm, thì quá khứ đơn, biển báo cấm cho chim ăn & từ điển (reduce)' },
+      C: { title: 'Đề C', subtitle: 'An toàn giao thông, Cộng đồng & Đảo ngữ nâng cao', focus: 'Phát âm s/ed/th, giao tiếp, mạo từ some/any, đảo ngữ Not only & từ điển (avoid)' },
+      D: { title: 'Đề D', subtitle: 'Trường học, Giới từ thời gian/nơi chốn & Câu hỏi Wh-', focus: 'Phát âm c/g/j, giới từ in/on/at, đọc hiểu trường học & từ điển (experience)' },
+      E: { title: 'Đề E', subtitle: 'Hoạt động ngoại khóa, Giới từ & Liên từ', focus: 'Phát âm ch/g/j, giới từ thời gian/địa điểm, hội thoại & từ điển (visit)' },
+      F: { title: 'Đề F', subtitle: 'Cộng đồng, Khả năng tương tác & Viết lại câu', focus: 'Phát âm g/c/ch, giới từ, biển báo cấm xả rác, viết lại câu & từ điển (interact)' }
+    };
+
+    // Helper to build standard MCQ entries cleanly with full IPA, translations & explanations
+    function mcq(exam, num, sec, prompt, viPrompt, options, answer, whyChosen, whyNot, extra = {}) {
+      return {
+        id: `${exam}-${num}`,
+        exam,
+        num,
+        sec,
+        type: 'mcq',
+        prompt,
+        viPrompt,
+        options, // [{ key: 'A', text, ipa, vi }, ...]
+        answer,
+        whyChosen,
+        whyNot,
+        ...extra
+      };
+    }
+
+    function openQ(exam, num, sec, prompt, viPrompt, accepts, displayAnswer, whyChosen, whyNot, extra = {}) {
+      return {
+        id: `${exam}-${num}`,
+        exam,
+        num,
+        sec,
+        type: 'open',
+        prompt,
+        viPrompt,
+        accepts,
+        displayAnswer,
+        whyChosen,
+        whyNot,
+        ...extra
+      };
+    }
+
+    // Build all 6 exams (40 questions each = 240 questions)
+    const ALL_QUESTIONS = [
+      // ==================== ĐỀ A (40 câu) ====================
+      mcq('A', 1, 'I', 'Choose the word whose underlined part is pronounced differently: flight / tricycle / sign / vehicle.', 'Chọn từ có phần gạch chân phát âm khác các từ còn lại.', [
+        { key: 'A', text: 'flight', ipa: '/flaɪt/', vi: 'chuyến bay' },
+        { key: 'B', text: 'tricycle', ipa: '/ˈtraɪsɪkl/', vi: 'xe ba bánh' },
+        { key: 'C', text: 'sign', ipa: '/saɪn/', vi: 'biển báo, dấu hiệu' },
+        { key: 'D', text: 'vehicle', ipa: '/ˈviːɪkl/', vi: 'xe cộ, phương tiện' }
+      ], 'D', 'vehicle có chữ i phát âm là /ɪ/ (hoặc âm câm trong /ˈviːɪkl/), trong khi A, B, C đều phát âm là /aɪ/.', {
+        A: 'flight /flaɪt/ có nguyên âm đôi /aɪ/ giống B và C.',
+        B: 'tricycle /ˈtraɪsɪkl/ có i đầu phát âm /aɪ/.',
+        C: 'sign /saɪn/ có i phát âm /aɪ/.'
+      }),
+      mcq('A', 2, 'I', 'Choose the word whose underlined part is pronounced differently: torch / forget / inform / torn.', 'Chọn từ có phần gạch chân phát âm khác các từ còn lại.', [
+        { key: 'A', text: 'torch', ipa: '/tɔːtʃ/', vi: 'đèn pin, đuốc' },
+        { key: 'B', text: 'forget', ipa: '/fəˈɡet/', vi: 'quên' },
+        { key: 'C', text: 'inform', ipa: '/ɪnˈfɔːm/', vi: 'thông báo' },
+        { key: 'D', text: 'torn', ipa: '/tɔːn/', vi: 'bị rách' }
+      ], 'B', 'forget có "or" phát âm là /ə/ (không nhấn trọng âm), còn A, C, D đều phát âm là /ɔː/.', {
+        A: 'torch /tɔːtʃ/ có or là /ɔː/.',
+        C: 'inform /ɪnˈfɔːm/ có or là /ɔː/.',
+        D: 'torn /tɔːn/ có or là /ɔː/.'
+      }),
+      mcq('A', 3, 'I', 'Choose the word whose underlined part is pronounced differently: system / cyclist / crying / style.', 'Chọn từ có phần gạch chân phát âm khác các từ còn lại.', [
+        { key: 'A', text: 'system', ipa: '/ˈsɪstəm/', vi: 'hệ thống' },
+        { key: 'B', text: 'cyclist', ipa: '/ˈsaɪklɪst/', vi: 'người đi xe đạp' },
+        { key: 'C', text: 'crying', ipa: '/ˈkraɪɪŋ/', vi: 'đang khóc' },
+        { key: 'D', text: 'style', ipa: '/staɪl/', vi: 'phong cách' }
+      ], 'A', 'system có chữ y phát âm là /ɪ/, trong khi B, C, D đều phát âm là /aɪ/.', {
+        B: 'cyclist /ˈsaɪklɪst/ có y là /aɪ/.',
+        C: 'crying /ˈkraɪɪŋ/ có y là /aɪ/.',
+        D: 'style /staɪl/ có y là /aɪ/.'
+      }),
+      mcq('A', 4, 'I', 'Choose the word whose underlined part is pronounced differently: fragile / photograph / traffic / station.', 'Chọn từ có phần gạch chân phát âm khác các từ còn lại.', [
+        { key: 'A', text: 'fragile', ipa: '/ˈfrædʒaɪl/', vi: 'dễ vỡ' },
+        { key: 'B', text: 'photograph', ipa: '/ˈfəʊtəɡrɑːf/', vi: 'bức ảnh' },
+        { key: 'C', text: 'traffic', ipa: '/ˈtræfɪk/', vi: 'giao thông' },
+        { key: 'D', text: 'station', ipa: '/ˈsteɪʃn/', vi: 'nhà ga, trạm' }
+      ], 'D', 'station có âm tiết đầu là /steɪ/ (nhấn mạnh "a" là /eɪ/), các từ còn lại nhấn âm đầu với /æ/ hoặc /əʊ/.', {
+        A: 'fragile /ˈfrædʒaɪl/ nhấn âm 1 với /æ/.',
+        B: 'photograph /ˈfəʊtəɡrɑːf/ nhấn âm 1 với /əʊ/.',
+        C: 'traffic /ˈtræfɪk/ nhấn âm 1 với /æ/.'
+      }),
+      mcq('A', 5, 'II', 'A person who uses a road, such as a pedestrian, cyclist, or motorist, is called a ______.', 'Người tham gia giao thông như người đi bộ, người đi xe đạp hoặc tài xế được gọi là ______.', [
+        { key: 'A', text: 'road user', ipa: '/rəʊd ˈjuːzə/', vi: 'người tham gia giao thông' },
+        { key: 'B', text: 'traffic jam', ipa: '/ˈtræfɪk dʒæm/', vi: 'kẹt xe' },
+        { key: 'C', text: 'footpath', ipa: '/ˈfʊtpɑːθ/', vi: 'vỉa hè, đường đi bộ' },
+        { key: 'D', text: 'zebra crossing', ipa: '/ˈzebrə ˈkrɒsɪŋ/', vi: 'vạch sang đường cho người đi bộ' }
+      ], 'A', 'Định nghĩa trực tiếp chỉ người sử dụng đường bộ là road user.', {
+        B: 'traffic jam là tình trạng ùn tắc giao thông, không phải người.',
+        C: 'footpath là lối đi/vỉa hè.',
+        D: 'zebra crossing là vạch kẻ đường.'
+      }),
+      mcq('A', 6, 'II', 'Pedestrians should walk on the ______ to stay safe from cars and motorbikes.', 'Người đi bộ nên đi trên ______ để giữ an toàn khỏi ô tô và xe máy.', [
+        { key: 'A', text: 'underground', ipa: '/ˌʌndəˈɡraʊnd/', vi: 'tàu điện ngầm' },
+        { key: 'B', text: 'footpath', ipa: '/ˈfʊtpɑːθ/', vi: 'vỉa hè, đường dành cho người đi bộ' },
+        { key: 'C', text: 'highway', ipa: '/ˈhaɪweɪ/', vi: 'đường cao tốc' },
+        { key: 'D', text: 'tram', ipa: '/træm/', vi: 'xe điện' }
+      ], 'B', 'Người đi bộ đi trên footpath (vỉa hè/lối đi bộ) để an toàn.', {
+        A: 'underground là phương tiện tàu điện ngầm.',
+        C: 'highway là đường cao tốc, nguy hiểm cho người đi bộ.',
+        D: 'tram là xe điện.'
+      }),
+      mcq('A', 7, 'II', 'There are ______ onions in the cupboard, so we don’t need to buy more.', 'Có ______ củ hành trong tủ, nên chúng ta không cần mua thêm.', [
+        { key: 'A', text: 'any', ipa: '/ˈeni/', vi: 'nào (dùng trong câu phủ định/nghi vấn)' },
+        { key: 'B', text: 'much', ipa: '/mʌtʃ/', vi: 'nhiều (dùng cho danh từ không đếm được)' },
+        { key: 'C', text: 'a lot of', ipa: '/ə lɒt əv/', vi: 'nhiều (đếm được số nhiều & không đếm được)' },
+        { key: 'D', text: 'a', ipa: '/ə/', vi: 'một (danh từ đếm được số ít)' }
+      ], 'C', 'Câu khẳng định với danh từ đếm được số nhiều "onions" và ý "không cần mua thêm" dùng a lot of.', {
+        A: 'any thường dùng ở câu phủ định/nghi vấn.',
+        B: 'much không đi với danh từ đếm được số nhiều onions.',
+        D: 'a chỉ đi với danh từ số ít.'
+      }),
+      mcq('A', 8, 'II', 'I’d like some olive oil, but there isn’t ______ left in the bottle.', 'Tôi muốn chút dầu ô liu, nhưng chẳng còn ______ nào trong chai.', [
+        { key: 'A', text: 'some', ipa: '/sʌm/', vi: 'một ít (khẳng định)' },
+        { key: 'B', text: 'many', ipa: '/ˈmeni/', vi: 'nhiều (đếm được số nhiều)' },
+        { key: 'C', text: 'lots', ipa: '/lɒts/', vi: 'nhiều (thiếu "of")' },
+        { key: 'D', text: 'any', ipa: '/ˈeni/', vi: 'nào (phủ định/nghi vấn)' }
+      ], 'D', 'Sau phủ định "isn’t" với danh từ không đếm được "olive oil" dùng any.', {
+        A: 'some không dùng chuẩn ở mệnh đề phủ định này.',
+        B: 'many dùng cho danh từ đếm được số nhiều.',
+        C: 'lots thiếu giới từ "of".'
+      }),
+      mcq('A', 9, 'II', 'We need ______ onion and ______ potatoes to make this soup.', 'Chúng ta cần ______ củ hành và ______ củ khoai tây để nấu món súp này.', [
+        { key: 'A', text: 'a / any', ipa: '/ə / ˈeni/', vi: 'một / nào' },
+        { key: 'B', text: 'an / some', ipa: '/æn / sʌm/', vi: 'một / một vài' },
+        { key: 'C', text: 'much / some', ipa: '/mʌtʃ / sʌm/', vi: 'nhiều / một vài' },
+        { key: 'D', text: 'an / much', ipa: '/æn / mʌtʃ/', vi: 'một / nhiều' }
+      ], 'B', 'onion bắt đầu bằng nguyên âm /ɒ/ nên dùng an; potatoes số nhiều khẳng định dùng some.', {
+        A: 'sai cả hai (onion dùng an, khẳng định dùng some).',
+        C: 'much không đi với onion đếm được số ít.',
+        D: 'much không đi với potatoes đếm được số nhiều.'
+      }),
+      mcq('A', 10, 'II', 'When you see a traffic sign with a round red circle and a white horizontal bar in the middle, it means: “______”', 'Khi thấy biển giao thông hình tròn đỏ có vạch ngang trắng ở giữa, nghĩa là: “______”.', [
+        { key: 'A', text: 'Reduce your speed.', ipa: '/rɪˈdjuːs jɔː spiːd/', vi: 'Giảm tốc độ.' },
+        { key: 'B', text: 'You should go fast.', ipa: '/juː ʃʊd ɡəʊ fɑːst/', vi: 'Bạn nên đi nhanh.' },
+        { key: 'C', text: 'Do not enter this road.', ipa: '/duː nɒt ˈentə ðɪs rəʊd/', vi: 'Cấm đi vào đường này.' },
+        { key: 'D', text: 'Turn left ahead.', ipa: '/tɜːn left əˈhed/', vi: 'Rẽ trái phía trước.' }
+      ], 'C', 'Biển tròn đỏ có vạch ngang trắng là biển cấm đi vào (No Entry / Do not enter this road).', {
+        A: 'không phải ý nghĩa của biển cấm đi vào.',
+        B: 'trái với an toàn giao thông.',
+        D: 'là biển chỉ dẫn rẽ trái.'
+      }),
+      mcq('A', 11, 'II', 'If your mum has a headache, you ______ get her some medicine.', 'Nếu mẹ bạn bị đau đầu, bạn ______ lấy cho mẹ ít thuốc.', [
+        { key: 'A', text: 'shouldn’t', ipa: '/ˈʃʊdnt/', vi: 'không nên' },
+        { key: 'B', text: 'should', ipa: '/ʃʊd/', vi: 'nên' },
+        { key: 'C', text: 'mustn’t', ipa: '/ˈmʌsnt/', vi: 'bị cấm' },
+        { key: 'D', text: 'don’t have to', ipa: '/dəʊnt həv tuː/', vi: 'không cần phải' }
+      ], 'B', 'Lời khuyên tích cực dùng should.', {
+        A: 'shouldn’t là không nên.',
+        C: 'mustn’t là cấm.',
+        D: 'don’t have to là không bắt buộc.'
+      }),
+      mcq('A', 12, 'II', 'There’s an accident over there; drivers ______ avoid that area.', 'Có tai nạn ở đằng kia; tài xế ______ tránh khu vực đó.', [
+        { key: 'A', text: 'should', ipa: '/ʃʊd/', vi: 'nên' },
+        { key: 'B', text: 'shouldn’t', ipa: '/ˈʃʊdnt/', vi: 'không nên' },
+        { key: 'C', text: 'mustn’t', ipa: '/ˈmʌsnt/', vi: 'bị cấm' },
+        { key: 'D', text: 'couldn’t', ipa: '/ˈkʊdnt/', vi: 'đã không thể' }
+      ], 'A', 'Theo đáp án đề A, dùng should để đưa ra lời khuyên/khuyến nghị hợp lý (tránh khu vực tai nạn).', {
+        B: 'shouldn’t làm sai nghĩa (không nên tránh).',
+        C: 'mustn’t mang sắc thái cấm đoán tuyệt đối.',
+        D: 'couldn’t chỉ khả năng quá khứ.'
+      }),
+      mcq('A', 13, 'II', 'You should cross the street ______ the zebra crossing.', 'Bạn nên băng qua đường ______ vạch sang đường cho người đi bộ.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại, ở' },
+        { key: 'C', text: 'with', ipa: '/wɪð/', vi: 'với' },
+        { key: 'D', text: 'by', ipa: '/baɪ/', vi: 'bằng' }
+      ], 'B', 'Cụm cố định: at the zebra crossing (tại vạch sang đường).', {
+        A: 'không dùng in với zebra crossing.',
+        C: 'with chỉ công cụ/đi cùng.',
+        D: 'by chỉ phương tiện/tác nhân.'
+      }),
+      mcq('A', 14, 'III', 'Find the error: Although (A) this motorbike (B) is more expensive as (C) that one, many people prefer to buy (D) it.', 'Tìm lỗi sai: Dù xe máy này đắt hơn chiếc kia, nhiều người vẫn thích mua nó.', [
+        { key: 'A', text: 'Although', ipa: '/ɔːlˈðəʊ/', vi: 'mặc dù' },
+        { key: 'B', text: 'this motorbike', ipa: '/ðɪs ˈməʊtəbaɪk/', vi: 'xe máy này' },
+        { key: 'C', text: 'more expensive as', ipa: '/mɔːr ɪkˈspensɪv æz/', vi: 'đắt hơn như (sai cấu trúc so sánh hơn)' },
+        { key: 'D', text: 'prefer to buy', ipa: '/prɪˈfɜː tuː baɪ/', vi: 'thích mua hơn' }
+      ], 'C', 'So sánh hơn dùng "more ... than", không dùng "as" (sửa: more expensive than).', {
+        A: 'Although đúng nghĩa tương phản.',
+        B: 'this motorbike đúng ngữ pháp.',
+        D: 'prefer to buy đúng cấu trúc.'
+      }),
+      mcq('A', 15, 'III', 'Find the error: Mai asked (A) me: “How are you going (B) to school (C) every day (D)?”', 'Tìm lỗi sai: Mai hỏi tôi: “Hằng ngày bạn đang đi học thế nào?”', [
+        { key: 'A', text: 'asked', ipa: '/ɑːskt/', vi: 'đã hỏi' },
+        { key: 'B', text: 'are you going', ipa: '/ɑː juː ˈɡəʊɪŋ/', vi: 'bạn đang đi (sai thì với every day)' },
+        { key: 'C', text: 'to school', ipa: '/tuː skuːl/', vi: 'đến trường' },
+        { key: 'D', text: 'every day', ipa: '/ˈevri deɪ/', vi: 'mỗi ngày' }
+      ], 'B', 'Có "every day" (thói quen) nên dùng hiện tại đơn "do you go", không dùng "are you going".', {
+        A: 'asked đúng ngữ cảnh tường thuật.',
+        C: 'to school đúng.',
+        D: 'every day là dấu hiệu hiện tại đơn.'
+      }),
+      mcq('A', 16, 'IV', 'I prefer the underground (16) ______ it is fast, easy, and cheap.', 'Tôi thích tàu điện ngầm (16) ______ nó nhanh, dễ đi và rẻ.', [
+        { key: 'A', text: 'although', ipa: '/ɔːlˈðəʊ/', vi: 'mặc dù' },
+        { key: 'B', text: 'because', ipa: '/bɪˈkɒz/', vi: 'bởi vì' },
+        { key: 'C', text: 'but', ipa: '/bʌt/', vi: 'nhưng' },
+        { key: 'D', text: 'however', ipa: '/haʊˈevə/', vi: 'tuy nhiên' }
+      ], 'B', 'Vế sau nêu lý do thích tàu điện ngầm nên dùng because.', {
+        A: 'although chỉ sự nhượng bộ.',
+        C: 'but chỉ tương phản.',
+        D: 'however là trạng từ liên kết.'
+      }),
+      mcq('A', 17, 'IV', '...one cannot drive on the road (17) ______ and without stopping many times.', '...người ta không thể lái xe trên đường (17) ______ và không dừng lại nhiều lần.', [
+        { key: 'A', text: 'quick', ipa: '/kwɪk/', vi: 'nhanh (tính từ)' },
+        { key: 'B', text: 'quicker', ipa: '/ˈkwɪkə/', vi: 'nhanh hơn' },
+        { key: 'C', text: 'quickly', ipa: '/ˈkwɪkli/', vi: 'một cách nhanh chóng (trạng từ)' },
+        { key: 'D', text: 'quickest', ipa: '/ˈkwɪkɪst/', vi: 'nhanh nhất' }
+      ], 'C', 'Bổ nghĩa cho động từ "drive" cần trạng từ quickly.', {
+        A: 'quick là tính từ.',
+        B: 'quicker là so sánh hơn.',
+        D: 'quickest là so sánh nhất.'
+      }),
+      mcq('A', 18, 'V', 'Advanced pronunciation: weight / sleigh / eighty / height.', 'Nâng cao — Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'weight', ipa: '/weɪt/', vi: 'cân nặng' },
+        { key: 'B', text: 'sleigh', ipa: '/sleɪ/', vi: 'xe trượt tuyết' },
+        { key: 'C', text: 'eighty', ipa: '/ˈeɪti/', vi: 'tám mươi' },
+        { key: 'D', text: 'height', ipa: '/haɪt/', vi: 'chiều cao' }
+      ], 'D', 'height phát âm là /aɪ/, trong khi A, B, C đều là /eɪ/.', {
+        A: 'weight /weɪt/ là /eɪ/.',
+        B: 'sleigh /sleɪ/ là /eɪ/.',
+        C: 'eighty /ˈeɪti/ là /eɪ/.'
+      }),
+      mcq('A', 19, 'V', 'Advanced pronunciation: survey / honey / obey / grey.', 'Nâng cao — Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'survey', ipa: '/ˈsɜːveɪ/', vi: 'khảo sát' },
+        { key: 'B', text: 'honey', ipa: '/ˈhʌni/', vi: 'mật ong' },
+        { key: 'C', text: 'obey', ipa: '/əˈbeɪ/', vi: 'tuân theo' },
+        { key: 'D', text: 'grey', ipa: '/ɡreɪ/', vi: 'màu xám' }
+      ], 'B', 'honey có "ey" phát âm là /i/ (hoặc /ɪ/), còn A, C, D có "ey" là /eɪ/.', {
+        A: 'survey có ey là /eɪ/.',
+        C: 'obey có ey là /eɪ/.',
+        D: 'grey có ey là /eɪ/.'
+      }),
+      mcq('A', 20, 'V', 'It is very difficult ______ the bus you want, and taking a taxi is far ______ than the underground.', 'Rất khó ______ xe buýt bạn muốn, và đi taxi thì ______ nhiều so với tàu điện ngầm.', [
+        { key: 'A', text: 'finding / more expensive', ipa: '/ˈfaɪndɪŋ / mɔːr ɪkˈspensɪv/', vi: 'tìm / đắt hơn' },
+        { key: 'B', text: 'to find / more expensive', ipa: '/tuː faɪnd / mɔːr ɪkˈspensɪv/', vi: 'để tìm / đắt hơn' },
+        { key: 'C', text: 'to find / expensiver', ipa: '/tuː faɪnd / ɪkˈspensɪvə/', vi: 'để tìm / (sai)' },
+        { key: 'D', text: 'finding / as expensive', ipa: '/ˈfaɪndɪŋ / æz ɪkˈspensɪv/', vi: 'tìm / đắt bằng' }
+      ], 'B', 'Cấu trúc "It is + adj + to V" (to find) và so sánh hơn tính từ dài (more expensive).', {
+        A: 'finding sai cấu trúc It is adj to V.',
+        C: 'expensiver không tồn tại trong tiếng Anh.',
+        D: 'finding sai cấu trúc; as expensive không đi với than.'
+      }),
+      mcq('A', 21, 'VI', 'What does the sign mean?', 'Biển báo có ý nghĩa gì?', [
+        { key: 'A', text: 'Reduce your speed.', ipa: '/rɪˈdjuːs jɔː spiːd/', vi: 'Giảm tốc độ.' },
+        { key: 'B', text: 'You should go fast.', ipa: '/juː ʃʊd ɡəʊ fɑːst/', vi: 'Bạn nên đi nhanh.' },
+        { key: 'C', text: 'Do not enter this road.', ipa: '/duː nɒt ˈentə ðɪs rəʊd/', vi: 'Cấm đi vào đường này.' },
+        { key: 'D', text: 'You can turn left here.', ipa: '/juː kæn tɜːn left hɪə/', vi: 'Bạn có thể rẽ trái ở đây.' }
+      ], 'C', 'Biển tròn đỏ có vạch ngang trắng là biển cấm đi vào (No Entry).', {
+        A: 'không đúng biển báo.',
+        B: 'sai an toàn giao thông.',
+        D: 'sai chỉ dẫn.'
+      }, { sign: 'no_entry_a' }),
+      mcq('A', 22, 'VI', 'JAZZ ON A SUMMER EVENING — NO TICKETS LEFT FOR SUNDAY’S PERFORMANCE. What does the notice say?', 'Thông báo nói gì?', [
+        { key: 'A', text: 'All tickets for Sunday’s performance have been sold.', ipa: '/ɔːl ˈtɪkɪts ... hæv biːn səʊld/', vi: 'Tất cả vé cho buổi diễn Chủ nhật đã được bán hết.' },
+        { key: 'B', text: 'You must book Sunday tickets in advance.', ipa: '/juː mʌst bʊk .../', vi: 'Bạn phải đặt vé trước.' },
+        { key: 'C', text: 'A ticket is not needed for Sunday’s performance.', ipa: '/ə ˈtɪkɪt ɪz nɒt ˈniːdɪd/', vi: 'Không cần vé.' },
+        { key: 'D', text: 'You can buy a ticket outside.', ipa: '/juː kæn baɪ .../', vi: 'Bạn có thể mua vé bên ngoài.' }
+      ], 'A', '"No tickets left" tương đương "All tickets have been sold" (đã bán hết vé).', {
+        B: 'thông báo không yêu cầu đặt trước mà báo hết vé.',
+        C: 'sai vì buổi diễn có bán vé.',
+        D: 'sai vì không còn vé để mua.'
+      }),
+      mcq('A', 23, 'VII', 'A balanced diet gives our bodies important vitamins and ______ for daily activities.', 'Chế độ ăn cân bằng cung cấp vitamin và ______ quan trọng cho hoạt động hằng ngày.', [
+        { key: 'A', text: 'minerals', ipa: '/ˈmɪnərəlz/', vi: 'khoáng chất' },
+        { key: 'B', text: 'games', ipa: '/ɡeɪmz/', vi: 'trò chơi' },
+        { key: 'C', text: 'toys', ipa: '/tɔɪz/', vi: 'đồ chơi' },
+        { key: 'D', text: 'electronics', ipa: '/ˌɪlekˈtrɒnɪks/', vi: 'thiết bị điện tử' }
+      ], 'A', 'Cụm từ dinh dưỡng chuẩn: vitamins and minerals (vitamin và khoáng chất).', {
+        B: 'không phù hợp ngữ cảnh dinh dưỡng.',
+        C: 'không phù hợp ngữ cảnh dinh dưỡng.',
+        D: 'không phù hợp ngữ cảnh dinh dưỡng.'
+      }),
+      mcq('A', 24, 'VII', 'Nutritionists advise that we should avoid ______ too much fast food...', 'Các chuyên gia dinh dưỡng khuyên chúng ta nên tránh ______ quá nhiều đồ ăn nhanh...', [
+        { key: 'A', text: 'ate', ipa: '/eɪt/', vi: 'đã ăn' },
+        { key: 'B', text: 'eats', ipa: '/iːts/', vi: 'ăn (số ít)' },
+        { key: 'C', text: 'eat', ipa: '/iːt/', vi: 'ăn (nguyên mẫu)' },
+        { key: 'D', text: 'eating', ipa: '/ˈiːtɪŋ/', vi: 'ăn (V-ing)' }
+      ], 'D', 'Sau động từ "avoid" dùng V-ing (avoid eating).', {
+        A: 'sai cấu trúc (quá khứ đơn).',
+        B: 'sai cấu trúc.',
+        C: 'sai cấu trúc.'
+      }),
+      mcq('A', 25, 'VII', 'Last Sunday, Nam ate two large burgers, so he ______ a bad stomach ache.', 'Chủ nhật tuần trước, Nam ăn hai chiếc burger lớn, nên cậu ấy ______ đau bụng nặng.', [
+        { key: 'A', text: 'has', ipa: '/hæz/', vi: 'có (hiện tại)' },
+        { key: 'B', text: 'have', ipa: '/hæv/', vi: 'có (nguyên mẫu)' },
+        { key: 'C', text: 'had', ipa: '/hæd/', vi: 'đã có / đã bị' },
+        { key: 'D', text: 'having', ipa: '/ˈhævɪŋ/', vi: 'đang có' }
+      ], 'C', 'Dấu hiệu "Last Sunday" + "ate" → thì quá khứ đơn: had.', {
+        A: 'sai thì (hiện tại đơn).',
+        B: 'sai thì.',
+        D: 'thiếu trợ động từ.'
+      }),
+      mcq('A', 26, 'VII', '(26) ______, eating fresh fruit, vegetables, and fish every day helps us stay strong.', '(26) ______, ăn trái cây tươi, rau và cá mỗi ngày giúp ta khỏe mạnh.', [
+        { key: 'A', text: 'As a result', ipa: '/æz ə rɪˈzʌlt/', vi: 'Kết quả là' },
+        { key: 'B', text: 'However', ipa: '/haʊˈevə/', vi: 'Tuy nhiên' },
+        { key: 'C', text: 'For example', ipa: '/fɔːr ɪɡˈzɑːmpl/', vi: 'Ví dụ' },
+        { key: 'D', text: 'Although', ipa: '/ɔːlˈðəʊ/', vi: 'Mặc dù' }
+      ], 'C', 'Liệt kê trái cây, rau, cá là minh họa cho chế độ ăn lành mạnh → For example.', {
+        A: 'không phải hệ quả trực tiếp của việc đau bụng.',
+        B: 'không đối lập trực tiếp.',
+        D: 'Although cần mệnh đề.'
+      }),
+      mcq('A', 27, 'VII', 'Moreover, doing exercise regularly helps ______ our muscles.', 'Hơn nữa, tập thể dục đều đặn giúp ______ cơ bắp của chúng ta.', [
+        { key: 'A', text: 'strongly', ipa: '/ˈstrɒŋli/', vi: 'mạnh mẽ (trạng từ)' },
+        { key: 'B', text: 'strength', ipa: '/streŋθ/', vi: 'sức mạnh (danh từ)' },
+        { key: 'C', text: 'strengthen', ipa: '/ˈstreŋθn/', vi: 'làm săn chắc, tăng cường (động từ)' },
+        { key: 'D', text: 'strong', ipa: '/strɒŋ/', vi: 'khỏe (tính từ)' }
+      ], 'C', 'Sau "helps" cần động từ nguyên mẫu strengthen.', {
+        A: 'trạng từ.',
+        B: 'danh từ.',
+        D: 'tính từ.'
+      }),
+      mcq('A', 28, 'VII', 'Finally, getting enough sleep helps our bodies recover ______ a long and busy day.', 'Cuối cùng, ngủ đủ giấc giúp cơ thể phục hồi ______ một ngày dài bận rộn.', [
+        { key: 'A', text: 'across', ipa: '/əˈkrɒs/', vi: 'băng qua' },
+        { key: 'B', text: 'after', ipa: '/ˈɑːftə/', vi: 'sau' },
+        { key: 'C', text: 'during', ipa: '/ˈdjʊərɪŋ/', vi: 'trong suốt' },
+        { key: 'D', text: 'before', ipa: '/bɪˈfɔː/', vi: 'trước' }
+      ], 'B', 'Phục hồi sau một ngày dài → recover after.', {
+        A: 'không hợp nghĩa.',
+        C: 'không hợp nghĩa.',
+        D: 'không hợp nghĩa.'
+      }),
+      openQ('A', 29, 'VIII', 'Children can ______________ their language skills by reading every day. (DEVELOPMENT)', 'Trẻ em có thể ______________ kỹ năng ngôn ngữ bằng cách đọc sách mỗi ngày.', ['develop'], 'develop', 'Sau động từ khuyết thiếu "can" dùng động từ nguyên mẫu develop.', 'Không dùng danh từ development hoặc tính từ.'),
+      openQ('A', 30, 'VIII', 'Reading interesting books brings me great ______________. (PLEASE)', 'Đọc sách hay mang lại cho tôi ______________ lớn.', ['pleasure'], 'pleasure', 'Sau tính từ "great" cần danh từ pleasure (niềm vui).', 'Không dùng động từ please hay tính từ pleasant.'),
+      openQ('A', 31, 'VIII', 'My grandmother gave me some ______________ advice about being honest. (VALUE)', 'Bà tôi đã cho tôi vài lời khuyên ______________ về sự trung thực.', ['valuable'], 'valuable', 'Cần tính từ bổ nghĩa cho danh từ "advice" → valuable (quý giá).', 'Không dùng danh từ value.'),
+      openQ('A', 32, 'VIII', 'Taking care of younger children is a big ______________. (RESPONSIBLE)', 'Chăm sóc các em nhỏ là một ______________ lớn.', ['responsibility'], 'responsibility', 'Sau "a big" cần danh từ responsibility (trách nhiệm).', 'Không dùng tính từ responsible.'),
+      openQ('A', 33, 'VIII', 'The students are looking forward to ______________ a charity fair next month. (ORGANIZE)', 'Học sinh đang mong chờ ______________ hội chợ từ thiện vào tháng tới.', ['organizing', 'organising'], 'organizing', 'Cấu trúc "look forward to + V-ing" → organizing.', 'Không dùng nguyên mẫu organize.'),
+      openQ('A', 34, 'VIII', 'Ben cut the clerk off and demanded to be served immediately. He was acting ______________. (PATIENT)', 'Ben ngắt lời nhân viên và đòi phục vụ ngay. Anh ấy hành xử ______________.', ['impatiently', 'impatient'], 'impatient (ngữ cảnh đáp án: impatient)', 'Ngữ cảnh chen ngang, thiếu kiên nhẫn → impatient (hoặc trạng từ impatiently).', 'Không dùng patient (kiên nhẫn).'),
+      openQ('A', 35, 'IX', 'Dictionary [vary]: In this city, taxi fares ______________________ the time of day and traffic.', 'Ở thành phố này, giá taxi ______________________ thời điểm trong ngày và giao thông.', ['vary depending on', 'vary according to'], 'vary depending on / vary according to', 'Dựa vào ví dụ từ điển: vary depending on / vary according to.', 'Cần 2–3 từ đúng cụm với vary.'),
+      openQ('A', 36, 'IX', 'Dictionary [vary]: The weather in the mountains ______________________ from morning to night.', 'Thời tiết trên núi ______________________ từ sáng đến tối.', ['varies widely'], 'varies widely', 'Chủ ngữ số ít "The weather" + động từ chia "varies" + trạng từ "widely".', 'Không quên chia -ies cho chủ ngữ số ít.'),
+      openQ('A', 37, 'X', 'Rewrite: The food was healthy, but some students did not like it. → Even though ______________', 'Viết lại: Dù đồ ăn lành mạnh nhưng vài học sinh không thích.', ['even though the food was healthy, some students did not like it', 'even though the food was healthy, some students didnt like it'], 'Even though the food was healthy, some students did not like it.', 'Đưa mệnh đề nhượng bộ vào sau Even though, giữ nguyên nghĩa.', 'Không dùng "but" đi kèm Even though.'),
+      openQ('A', 38, 'X', 'Rewrite: My new bicycle doesn\'t cost as much money as my old one. → My new bicycle is not ______________', 'Viết lại: Xe đạp mới không tốn nhiều tiền bằng xe cũ.', ['my new bicycle is not as expensive as my old one', 'my new bicycle is not so expensive as my old one', 'as expensive as my old one'], 'My new bicycle is not as expensive as my old one.', 'Chuyển "cost as much money as" sang "be as expensive as".', 'Không giữ "cost" sau "is not".'),
+      openQ('A', 39, 'X', 'Rewrite: The students find sorting and delivering donated food every Saturday meaningful. → It is ______________', 'Viết lại: Học sinh thấy việc phân loại và giao thực phẩm quyên góp ý nghĩa.', ['it is meaningful for the students to sort and deliver donated food every saturday'], 'It is meaningful for the students to sort and deliver donated food every Saturday.', 'Cấu trúc: It is + adj + for sb + to V.', 'Không giữ V-ing sau "to".'),
+      openQ('A', 40, 'X', 'Rewrite: Hoa learns English well. → Hoa is good ______________', 'Viết lại: Hoa học tiếng Anh giỏi.', ['hoa is good at english', 'at english'], 'Hoa is good at English.', 'Tương đương nghĩa: learn ... well = be good at ...', 'Không dùng "in" thay cho "at".'),
+
+      // ==================== ĐỀ B (40 câu) ====================
+      mcq('B', 1, 'I', 'Pronunciation: noticed / wanted / laughed / watched.', 'Chọn từ có đuôi -ed phát âm khác:', [
+        { key: 'A', text: 'noticed', ipa: '/ˈnəʊtɪst/', vi: 'đã nhận thấy (/t/)' },
+        { key: 'B', text: 'wanted', ipa: '/ˈwɒntɪd/', vi: 'đã muốn (/ɪd/)' },
+        { key: 'C', text: 'laughed', ipa: '/lɑːft/', vi: 'đã cười (/t/)' },
+        { key: 'D', text: 'watched', ipa: '/wɒtʃt/', vi: 'đã xem (/t/)' }
+      ], 'B', 'wanted có -ed phát âm là /ɪd/, còn A, C, D đều là /t/.', { A: '/t/', C: '/t/', D: '/t/' }),
+      mcq('B', 2, 'I', 'Pronunciation: teacher / her / dinner / doctor.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên (/ə/)' },
+        { key: 'B', text: 'her', ipa: '/hɜː/', vi: 'của cô ấy (/ɜː/)' },
+        { key: 'C', text: 'dinner', ipa: '/ˈdɪnə/', vi: 'bữa tối (/ə/)' },
+        { key: 'D', text: 'doctor', ipa: '/ˈdɒktə/', vi: 'bác sĩ (/ə/)' }
+      ], 'B', 'her (nhấn mạnh) là /ɜː/, còn A, C, D kết thúc bằng /ə/.', { A: '/ə/', C: '/ə/', D: '/ə/' }),
+      mcq('B', 3, 'I', 'Pronunciation: date / safety / traffic / station.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'date', ipa: '/deɪt/', vi: 'ngày (/eɪ/)' },
+        { key: 'B', text: 'safety', ipa: '/ˈseɪfti/', vi: 'an toàn (/eɪ/)' },
+        { key: 'C', text: 'traffic', ipa: '/ˈtræfɪk/', vi: 'giao thông (/æ/)' },
+        { key: 'D', text: 'station', ipa: '/ˈsteɪʃn/', vi: 'nhà ga (/eɪ/)' }
+      ], 'C', 'traffic có "a" là /æ/, còn A, B, D là /eɪ/.', { A: '/eɪ/', B: '/eɪ/', D: '/eɪ/' }),
+      mcq('B', 4, 'I', 'Pronunciation: fragile / photograph / arranging / vegetable.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'fragile', ipa: '/ˈfrædʒaɪl/', vi: 'dễ vỡ (/dʒ/)' },
+        { key: 'B', text: 'photograph', ipa: '/ˈfəʊtəɡrɑːf/', vi: 'bức ảnh (/ɡ/)' },
+        { key: 'C', text: 'arranging', ipa: '/əˈreɪndʒɪŋ/', vi: 'sắp xếp (/dʒ/)' },
+        { key: 'D', text: 'vegetable', ipa: '/ˈvedʒtəbl/', vi: 'rau củ (/dʒ/)' }
+      ], 'B', 'photograph có "g" là /ɡ/, các từ còn lại là /dʒ/.', { A: '/dʒ/', C: '/dʒ/', D: '/dʒ/' }),
+      mcq('B', 5, 'II', 'Stress pattern: patience / create / donor / orphan.', 'Chọn từ có trọng âm khác:', [
+        { key: 'A', text: 'patience', ipa: '/ˈpeɪʃns/', vi: 'sự kiên nhẫn (âm 1)' },
+        { key: 'B', text: 'create', ipa: '/kriˈeɪt/', vi: 'tạo ra (âm 2)' },
+        { key: 'C', text: 'donor', ipa: '/ˈdəʊnə/', vi: 'người hiến tặng (âm 1)' },
+        { key: 'D', text: 'orphan', ipa: '/ˈɔːfn/', vi: 'trẻ mồ côi (âm 1)' }
+      ], 'B', 'create nhấn âm 2, A, C, D nhấn âm 1.', { A: 'âm 1', C: 'âm 1', D: 'âm 1' }),
+      mcq('B', 6, 'II', 'Stress pattern: community / fantastic / volunteer / develop.', 'Chọn từ có trọng âm khác:', [
+        { key: 'A', text: 'community', ipa: '/kəˈmjuːnəti/', vi: 'cộng đồng (âm 2)' },
+        { key: 'B', text: 'fantastic', ipa: '/fænˈtæstɪk/', vi: 'tuyệt vời (âm 2)' },
+        { key: 'C', text: 'volunteer', ipa: '/ˌvɒlənˈtɪə/', vi: 'tình nguyện viên (âm 3)' },
+        { key: 'D', text: 'develop', ipa: '/dɪˈveləp/', vi: 'phát triển (âm 2)' }
+      ], 'C', 'volunteer nhấn âm 3, các từ còn lại nhấn âm 2.', { A: 'âm 2', B: 'âm 2', D: 'âm 2' }),
+      mcq('B', 7, 'II', 'We do it ______ Christmas Eve.', 'Chúng tôi làm điều đó ______ đêm Giáng sinh.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'vào (ngày cụ thể)' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'trong khoảng' }
+      ], 'B', 'Ngày cụ thể như Christmas Eve dùng giới từ on.', { A: 'tháng/năm.', C: 'giờ/dịp lễ ngắn.', D: 'khoảng thời gian.' }),
+      mcq('B', 8, 'II', 'We ______ away warm clothes two days ago.', 'Chúng em ______ quần áo ấm hai ngày trước.', [
+        { key: 'A', text: 'gave', ipa: '/ɡeɪv/', vi: 'đã trao/tặng' },
+        { key: 'B', text: 'will give', ipa: '/wɪl ɡɪv/', vi: 'sẽ tặng' },
+        { key: 'C', text: 'have given', ipa: '/hæv ˈɡɪvn/', vi: 'đã tặng (HTHT)' },
+        { key: 'D', text: 'give', ipa: '/ɡɪv/', vi: 'tặng' }
+      ], 'A', 'Dấu hiệu "two days ago" → quá khứ đơn: gave.', { B: 'tương lai.', C: 'hiện tại hoàn thành.', D: 'hiện tại đơn.' }),
+      mcq('B', 9, 'II', 'What time ______ the cooking class start on Fridays?', 'Lớp nấu ăn bắt đầu lúc mấy giờ vào thứ Sáu?', [
+        { key: 'A', text: 'does', ipa: '/dʌz/', vi: 'trợ động từ (số ít)' },
+        { key: 'B', text: 'are', ipa: '/ɑː/', vi: 'tobe số nhiều' },
+        { key: 'C', text: 'do', ipa: '/duː/', vi: 'trợ động từ số nhiều' },
+        { key: 'D', text: 'is', ipa: '/ɪz/', vi: 'tobe số ít' }
+      ], 'A', 'Chủ ngữ số ít "the cooking class" + động từ thường "start" → trợ động từ does.', { B: 'sai loại từ.', C: 'không hợp số ít.', D: 'sai loại từ.' }),
+      mcq('B', 10, 'II', 'I decided to ______ swimming to stay active.', 'Tôi quyết định ______ bơi lội để giữ năng động.', [
+        { key: 'A', text: 'take up', ipa: '/teɪk ʌp/', vi: 'bắt đầu (sở thích/môn thể thao)' },
+        { key: 'B', text: 'look after', ipa: '/lʊk ˈɑːftə/', vi: 'chăm sóc' },
+        { key: 'C', text: 'divide into', ipa: '/dɪˈvaɪd ˈɪntuː/', vi: 'chia thành' },
+        { key: 'D', text: 'lose weight', ipa: '/luːz weɪt/', vi: 'giảm cân' }
+      ], 'A', 'take up + V-ing: bắt đầu theo đuổi sở thích/môn thể thao.', { B: 'chăm sóc.', C: 'chia thành.', D: 'giảm cân.' }),
+      mcq('B', 11, 'II', 'Regular exercise helps reduce the ______ of heart disease.', 'Tập thể dục đều giúp giảm ______ mắc bệnh tim.', [
+        { key: 'A', text: 'risk', ipa: '/rɪsk/', vi: 'nguy cơ' },
+        { key: 'B', text: 'treatment', ipa: '/ˈtriːtmənt/', vi: 'điều trị' },
+        { key: 'C', text: 'symptom', ipa: '/ˈsɪmptəm/', vi: 'triệu chứng' },
+        { key: 'D', text: 'lifestyle', ipa: '/ˈlaɪfstaɪl/', vi: 'lối sống' }
+      ], 'A', 'Cụm cố định: reduce the risk of (giảm nguy cơ).', { B: 'điều trị.', C: 'triệu chứng.', D: 'lối sống.' }),
+      mcq('B', 12, 'II', 'In winter I often suffer from ______.', 'Vào mùa đông tôi thường bị ______.', [
+        { key: 'A', text: 'red spots', ipa: '/red spɒts/', vi: 'nốt đỏ' },
+        { key: 'B', text: 'sports centres', ipa: '/spɔːts ˈsentəz/', vi: 'trung tâm thể thao' },
+        { key: 'C', text: 'chapped lips', ipa: '/tʃæpt lɪps/', vi: 'môi nứt nẻ' },
+        { key: 'D', text: 'physical activities', ipa: '/ˈfɪzɪkl ækˈtɪvətiz/', vi: 'hoạt động thể chất' }
+      ], 'C', 'Gợi ý "Use lip balm" (son dưỡng môi) → chapped lips.', { A: 'không liên quan son dưỡng.', B: 'không phải bệnh.', D: 'không phải bệnh.' }),
+      mcq('B', 13, 'II', 'We can ______ them in maths and read stories to them.', 'Chúng ta có thể ______ toán cho các em và đọc truyện.', [
+        { key: 'A', text: 'tutor', ipa: '/ˈtjuːtə/', vi: 'dạy kèm' },
+        { key: 'B', text: 'litter', ipa: '/ˈlɪtə/', vi: 'xả rác' },
+        { key: 'C', text: 'recycle', ipa: '/ˌriːˈsaɪkl/', vi: 'tái chế' },
+        { key: 'D', text: 'damage', ipa: '/ˈdæmɪdʒ/', vi: 'phá hoại' }
+      ], 'A', 'tutor sb in maths: dạy kèm môn toán.', { B: 'xả rác.', C: 'tái chế.', D: 'phá hoại.' }),
+      mcq('B', 14, 'III', 'Find the error: There are (A) much (B) trams and buses in (C) Hong Kong, so the roads are often crowded (D).', 'Tìm lỗi sai trong câu.', [
+        { key: 'A', text: 'There are', ipa: '/ðeər ɑː/', vi: 'có (số nhiều)' },
+        { key: 'B', text: 'much', ipa: '/mʌtʃ/', vi: 'nhiều (sai với danh từ đếm được số nhiều)' },
+        { key: 'C', text: 'in Hong Kong', ipa: '/ɪn hɒŋ kɒŋ/', vi: 'ở Hồng Kông' },
+        { key: 'D', text: 'crowded', ipa: '/ˈkraʊdɪd/', vi: 'đông đúc' }
+      ], 'B', 'trams and buses là danh từ đếm được số nhiều → dùng many, không dùng much.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('B', 15, 'III', 'Find the error: I go (A) to the library (B) yesterday (C) afternoon to borrow some books (D).', 'Tìm lỗi sai trong câu.', [
+        { key: 'A', text: 'go', ipa: '/ɡəʊ/', vi: 'đi (sai thì với yesterday)' },
+        { key: 'B', text: 'to the library', ipa: '/tuː ðə ˈlaɪbrəri/', vi: 'đến thư viện' },
+        { key: 'C', text: 'yesterday afternoon', ipa: '/ˈjestədeɪ ˌɑːftəˈnuːn/', vi: 'chiều hôm qua' },
+        { key: 'D', text: 'borrow some books', ipa: '/ˈbɒrəʊ sʌm bʊks/', vi: 'mượn sách' }
+      ], 'A', 'Có "yesterday afternoon" → sửa go thành went.', { B: 'đúng.', C: 'dấu hiệu quá khứ.', D: 'đúng.' }),
+      mcq('B', 16, 'IV', 'Some people prefer reading or cooking, (16) ______ others prefer travelling...', 'Vài người thích đọc sách/nấu ăn, (16) ______ người khác thích du lịch...', [
+        { key: 'A', text: 'because', ipa: '/bɪˈkɒz/', vi: 'bởi vì' },
+        { key: 'B', text: 'while', ipa: '/waɪl/', vi: 'trong khi (đối lập)' },
+        { key: 'C', text: 'so', ipa: '/səʊ/', vi: 'vì vậy' },
+        { key: 'D', text: 'or', ipa: '/ɔː/', vi: 'hoặc' }
+      ], 'B', 'Đối lập hai nhóm sở thích dùng while.', { A: 'nguyên nhân.', C: 'kết quả.', D: 'lựa chọn.' }),
+      mcq('B', 17, 'IV', '...travelling, camping, or (17) ______ sports.', '...du lịch, cắm trại, hoặc (17) ______ thể thao.', [
+        { key: 'A', text: 'play', ipa: '/pleɪ/', vi: 'chơi' },
+        { key: 'B', text: 'plays', ipa: '/pleɪz/', vi: 'chơi (số ít)' },
+        { key: 'C', text: 'playing', ipa: '/ˈpleɪɪŋ/', vi: 'chơi (V-ing)' },
+        { key: 'D', text: 'played', ipa: '/pleɪd/', vi: 'đã chơi' }
+      ], 'C', 'Song hành với travelling, camping (V-ing) → playing.', { A: 'nguyên mẫu.', B: 'số ít.', D: 'quá khứ.' }),
+      mcq('B', 18, 'V', 'Pronunciation: control / bottle / volunteer / concentrate.', 'Nâng cao — Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'control', ipa: '/kənˈtrəʊl/', vi: 'kiểm soát (/əʊ/)' },
+        { key: 'B', text: 'bottle', ipa: '/ˈbɒtl/', vi: 'chai (/ɒ/)' },
+        { key: 'C', text: 'volunteer', ipa: '/ˌvɒlənˈtɪə/', vi: 'tình nguyện (/ɒ/)' },
+        { key: 'D', text: 'concentrate', ipa: '/ˈkɒnsntreɪt/', vi: 'tập trung (/ɒ/)' }
+      ], 'A', 'control có "o" là /əʊ/, B, C, D là /ɒ/.', { B: '/ɒ/.', C: '/ɒ/.', D: '/ɒ/.' }),
+      mcq('B', 19, 'V', 'Pronunciation: charity / school / children / teach.', 'Nâng cao — Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'charity', ipa: '/ˈtʃærəti/', vi: 'từ thiện (/tʃ/)' },
+        { key: 'B', text: 'school', ipa: '/skuːl/', vi: 'trường học (/k/)' },
+        { key: 'C', text: 'children', ipa: '/ˈtʃɪldrən/', vi: 'trẻ em (/tʃ/)' },
+        { key: 'D', text: 'teach', ipa: '/tiːtʃ/', vi: 'dạy (/tʃ/)' }
+      ], 'B', 'school có "ch" là /k/, còn lại là /tʃ/.', { A: '/tʃ/.', C: '/tʃ/.', D: '/tʃ/.' }),
+      mcq('B', 20, 'V', 'A student paints at home for fun after school, ______ a worker who paints walls because her boss asks her to.', 'Học sinh vẽ ở nhà cho vui, ______ thợ sơn tường vì sếp yêu cầu.', [
+        { key: 'A', text: 'unlike / is a hobby', ipa: '/ʌnˈlaɪk / ɪz ə ˈhɒbi/', vi: 'không giống / là sở thích' },
+        { key: 'B', text: 'unlike / does it for a living', ipa: '/ʌnˈlaɪk / dʌz ɪt fɔːr ə ˈlɪvɪŋ/', vi: 'không giống / làm để kiếm sống' },
+        { key: 'C', text: 'like / for pleasure', ipa: '/laɪk / fɔː ˈpleʒə/', vi: 'giống / để giải trí' },
+        { key: 'D', text: 'although / for a living', ipa: '/ɔːlˈðəʊ / fɔːr ə ˈlɪvɪŋ/', vi: 'mặc dù / để kiếm sống' }
+      ], 'B', 'Đối lập hai hành động: unlike (không giống) và does it for a living (làm để kiếm sống).', { A: 'sai vế sau.', C: 'sai nghĩa đối lập.', D: 'although sai cấu trúc.' }),
+      mcq('B', 21, 'VI', 'What does the sign say?', 'Biển báo cấm cho chim ăn có ý nghĩa gì?', [
+        { key: 'A', text: 'No birds can be found here.', ipa: '/nəʊ bɜːdz .../', vi: 'Không có chim ở đây.' },
+        { key: 'B', text: 'You mustn’t feed the birds.', ipa: '/juː ˈmʌsnt fiːd ðə bɜːdz/', vi: 'Bạn không được cho chim ăn.' },
+        { key: 'C', text: 'Birds don’t have to be given food.', ipa: '/bɜːdz dəʊnt həv tuː .../', vi: 'Chim không cần được cho ăn.' },
+        { key: 'D', text: 'You can’t bring birds here.', ipa: '/juː kɑːnt brɪŋ bɜːdz hɪə/', vi: 'Bạn không thể mang chim tới.' }
+      ], 'B', 'Biểu tượng bàn tay rắc thức ăn cho chim bị gạch chéo đỏ = cấm cho chim ăn.', { A: 'sai.', C: 'không diễn đạt lệnh cấm.', D: 'sai.' }, { sign: 'no_feeding_b' }),
+      mcq('B', 22, 'VI', 'BOOK CLUB MEETING — FRIDAY AT 4:00 P.M. – ROOM 204 — BRING YOUR FAVOURITE BOOK!', 'Thông báo nói gì?', [
+        { key: 'A', text: 'The meeting takes place every morning.', ipa: '/... ˈevri ˈmɔːnɪŋ/', vi: 'Họp mỗi sáng.' },
+        { key: 'B', text: 'Students should bring a book they like on Friday.', ipa: '/ˈstjuːdnts ʃʊd brɪŋ .../', vi: 'Học sinh nên mang cuốn sách mình thích vào thứ Sáu.' },
+        { key: 'C', text: 'You can only read books in Room 204.', ipa: '/... ˈəʊnli riːd .../', vi: 'Chỉ đọc sách ở phòng 204.' },
+        { key: 'D', text: 'The book club is closed on Fridays.', ipa: '/... kləʊzd .../', vi: 'CLB đóng cửa thứ Sáu.' }
+      ], 'B', 'Khớp trực tiếp với "BRING YOUR FAVOURITE BOOK!" vào thứ Sáu.', { A: '4 p.m. là chiều.', C: 'không nêu.', D: 'sai.' }),
+      mcq('B', 23, 'VII', '...collecting stamps, knitting, or (23) ______ a musical instrument.', '...sưu tầm tem, đan len, hoặc (23) ______ nhạc cụ.', [
+        { key: 'A', text: 'play', ipa: '/pleɪ/', vi: 'chơi' },
+        { key: 'B', text: 'plays', ipa: '/pleɪz/', vi: 'chơi (số ít)' },
+        { key: 'C', text: 'playing', ipa: '/ˈpleɪɪŋ/', vi: 'chơi (V-ing)' },
+        { key: 'D', text: 'played', ipa: '/pleɪd/', vi: 'đã chơi' }
+      ], 'C', 'Song hành với collecting, knitting → playing.', { A: 'sai dạng.', B: 'sai dạng.', D: 'sai dạng.' }),
+      mcq('B', 24, 'VII', 'When you see an old woman crossing the road, you (24) ______ help her.', 'Khi thấy cụ già qua đường, bạn (24) ______ giúp cụ.', [
+        { key: 'A', text: 'shouldn’t', ipa: '/ˈʃʊdnt/', vi: 'không nên' },
+        { key: 'B', text: 'should', ipa: '/ʃʊd/', vi: 'nên' },
+        { key: 'C', text: 'mustn’t', ipa: '/ˈmʌsnt/', vi: 'cấm' },
+        { key: 'D', text: 'couldn’t', ipa: '/ˈkʊdnt/', vi: 'không thể' }
+      ], 'B', 'Lời khuyên đạo đức tích cực → should.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('B', 25, 'VII', '...makes us feel happier and less (25) ______.', '...giúp ta vui hơn và bớt (25) ______ hơn.', [
+        { key: 'A', text: 'stress', ipa: '/stres/', vi: 'căng thẳng (danh từ)' },
+        { key: 'B', text: 'stressed', ipa: '/strest/', vi: 'bị căng thẳng (tính từ)' },
+        { key: 'C', text: 'stressing', ipa: '/ˈstresɪŋ/', vi: 'gây căng thẳng' },
+        { key: 'D', text: 'stressful', ipa: '/ˈstresfl/', vi: 'gây căng thẳng (cho vật)' }
+      ], 'B', 'Chỉ cảm xúc con người sau "feel ... and less" → stressed.', { A: 'danh từ.', C: 'V-ing.', D: 'dùng cho sự việc/tình huống.' }),
+      mcq('B', 26, 'VII', '(26) ______, a hobby should always be for pleasure...', '(26) ______, sở thích nên luôn là để giải trí...', [
+        { key: 'A', text: 'However', ipa: '/haʊˈevə/', vi: 'Tuy nhiên' },
+        { key: 'B', text: 'Therefore', ipa: '/ˈðeəfɔː/', vi: 'Do đó' },
+        { key: 'C', text: 'Remember', ipa: '/rɪˈmembə/', vi: 'Hãy nhớ rằng' },
+        { key: 'D', text: 'Although', ipa: '/ɔːlˈðəʊ/', vi: 'Mặc dù' }
+      ], 'C', 'Câu mệnh lệnh khuyên nhủ tự nhiên nhất: Remember.', { A: 'không đối lập.', B: 'không suy luận trực tiếp.', D: 'thiếu mệnh đề.' }),
+      mcq('B', 27, 'VII', 'If you feel bored, why not (27) ______ a new club at school?', 'Nếu thấy chán, sao không (27) ______ một CLB mới ở trường?', [
+        { key: 'A', text: 'join', ipa: '/dʒɔɪn/', vi: 'tham gia' },
+        { key: 'B', text: 'joining', ipa: '/ˈdʒɔɪnɪŋ/', vi: 'tham gia (V-ing)' },
+        { key: 'C', text: 'joined', ipa: '/dʒɔɪnd/', vi: 'đã tham gia' },
+        { key: 'D', text: 'to join', ipa: '/tuː dʒɔɪn/', vi: 'để tham gia' }
+      ], 'A', 'Cấu trúc gợi ý: Why not + V (nguyên mẫu) → join.', { B: 'sai dạng.', C: 'sai thì.', D: 'sai dạng.' }),
+      mcq('B', 28, 'VII', 'You will definitely learn (28) ______ useful skills there.', 'Bạn chắc chắn sẽ học được (28) ______ kỹ năng hữu ích ở đó.', [
+        { key: 'A', text: 'much', ipa: '/mʌtʃ/', vi: 'nhiều (không đếm được)' },
+        { key: 'B', text: 'a little', ipa: '/ə ˈlɪtl/', vi: 'một ít (không đếm được)' },
+        { key: 'C', text: 'any', ipa: '/ˈeni/', vi: 'nào' },
+        { key: 'D', text: 'many', ipa: '/ˈmeni/', vi: 'nhiều (đếm được số nhiều)' }
+      ], 'D', '"useful skills" đếm được số nhiều → many.', { A: 'không đếm được.', B: 'không đếm được.', C: 'phủ định/nghi vấn.' }),
+      openQ('B', 29, 'VIII', 'Many __________________ are working hard to clean up the local beach. (ENVIRONMENT)', 'Nhiều __________________ đang làm việc chăm chỉ để dọn bãi biển.', ['environmentalists'], 'environmentalists', 'Danh từ chỉ người số nhiều: environmentalists (nhà môi trường học).', 'Không dùng environment.'),
+      openQ('B', 30, 'VIII', 'Our school organized a __________________ event to collect clothes for poor children. (CHARITY)', 'Trường tổ chức sự kiện __________________ quyên góp quần áo.', ['charitable'], 'charitable', 'Tính từ bổ nghĩa cho "event": charitable (từ thiện).', 'Không giữ danh từ charity.'),
+      openQ('B', 31, 'VIII', 'Drivers should always drive __________________ when it rains heavily. (CAREFUL)', 'Tài xế nên luôn lái xe __________________ khi mưa lớn.', ['carefully'], 'carefully', 'Trạng từ bổ nghĩa cho động từ "drive": carefully.', 'Không dùng tính từ careful.'),
+      openQ('B', 32, 'VIII', 'We need to __________________ plastic bottles and paper to protect the environment. (RECYCLING)', 'Chúng ta cần __________________ chai nhựa và giấy.', ['recycle'], 'recycle', 'Sau "need to" dùng động từ nguyên mẫu recycle.', 'Không dùng danh động từ recycling.'),
+      openQ('B', 33, 'VIII', 'My brother enjoys __________________ model cars in his free time. (COLLECT)', 'Anh trai thích __________________ mô hình xe hơi lúc rảnh.', ['collecting'], 'collecting', 'Sau "enjoy" dùng V-ing: collecting.', 'Không dùng nguyên mẫu.'),
+      openQ('B', 34, 'VIII', 'The shopkeeper behaved __________________ when he charged the tourists twice the real price. (HONEST)', 'Chủ tiệm cư xử __________________ khi tính giá gấp đôi.', ['dishonestly'], 'dishonestly', 'Trạng từ phủ định bổ nghĩa cho "behaved": dishonestly.', 'Không dùng honestly.'),
+      openQ('B', 35, 'IX', 'Dictionary [reduce]: Eating more vegetables and walking daily can __________________________ of getting sick.', 'Ăn nhiều rau và đi bộ hằng ngày có thể __________________________ mắc bệnh.', ['reduce the risk'], 'reduce the risk', 'Cụm ví dụ từ điển: reduce the risk.', 'Đúng 3 từ theo yêu cầu.'),
+      openQ('B', 36, 'IX', 'Dictionary [reduce]: Students can bring reusable bottles to __________________________ every day.', 'Học sinh có thể mang bình tái sử dụng để __________________________ mỗi ngày.', ['reduce plastic waste'], 'reduce plastic waste', 'Cụm ví dụ từ điển: reduce plastic waste.', 'Đúng 3 từ theo yêu cầu.'),
+      openQ('B', 37, 'X', 'Rewrite: The weather was very cold, but they went camping in the mountains. → Although ______________', 'Viết lại bằng Although.', ['although the weather was very cold, they went camping in the mountains'], 'Although the weather was very cold, they went camping in the mountains.', 'Bỏ "but", giữ mệnh đề sau Although.', 'Không dùng cả Although và but.'),
+      openQ('B', 38, 'X', 'Rewrite: My brother\'s new hobby looks almost the same as mine. → My brother\'s new hobby is ______________', 'Viết lại bằng "similar to".', ['my brothers new hobby is similar to mine', 'similar to mine'], 'My brother\'s new hobby is similar to mine.', 'the same as ≈ similar to.', 'Nhớ giới từ to.'),
+      openQ('B', 39, 'X', 'Rewrite: David finds playing chess with his grandfather relaxing. → It is ______________', 'Viết lại bằng cấu trúc It is adj for sb to V.', ['it is relaxing for david to play chess with his grandfather'], 'It is relaxing for David to play chess with his grandfather.', 'It is relaxing for David to play chess...', 'Đúng giới từ for.'),
+      openQ('B', 40, 'X', 'Rewrite: My brother doesn\'t swim as fast as I do. → I swim ______________', 'Viết lại bằng so sánh hơn.', ['i swim faster than my brother', 'i swim faster than my brother does'], 'I swim faster than my brother (does).', 'Không bằng → bơi nhanh hơn (faster than).', 'Không dùng more fast.'),
+
+      // ==================== ĐỀ C (40 câu) ====================
+      mcq('C', 1, 'I', 'Pronunciation: sign / sugar / system / safety.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'sign', ipa: '/saɪn/', vi: 'biển báo (/s/)' },
+        { key: 'B', text: 'sugar', ipa: '/ˈʃʊɡə/', vi: 'đường (/ʃ/)' },
+        { key: 'C', text: 'system', ipa: '/ˈsɪstəm/', vi: 'hệ thống (/s/)' },
+        { key: 'D', text: 'safety', ipa: '/ˈseɪfti/', vi: 'an toàn (/s/)' }
+      ], 'B', 'sugar phát âm /ʃ/, còn lại /s/.', { A: '/s/', C: '/s/', D: '/s/' }),
+      mcq('C', 2, 'I', 'Pronunciation: collected / donated / decided / helped.', 'Chọn từ có đuôi -ed phát âm khác:', [
+        { key: 'A', text: 'collected', ipa: '/kəˈlektɪd/', vi: 'đã thu thập (/ɪd/)' },
+        { key: 'B', text: 'donated', ipa: '/dəʊˈneɪtɪd/', vi: 'đã quyên góp (/ɪd/)' },
+        { key: 'C', text: 'decided', ipa: '/dɪˈsaɪdɪd/', vi: 'đã quyết định (/ɪd/)' },
+        { key: 'D', text: 'helped', ipa: '/helpt/', vi: 'đã giúp (/t/)' }
+      ], 'D', 'helped là /t/, còn lại /ɪd/.', { A: '/ɪd/', B: '/ɪd/', C: '/ɪd/' }),
+      mcq('C', 3, 'I', 'Pronunciation: eat / early / healthy / each.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'eat', ipa: '/iːt/', vi: 'ăn (/iː/)' },
+        { key: 'B', text: 'early', ipa: '/ˈɜːli/', vi: 'sớm (/ɜː/)' },
+        { key: 'C', text: 'healthy', ipa: '/ˈhelθi/', vi: 'khỏe mạnh (/e/)' },
+        { key: 'D', text: 'each', ipa: '/iːtʃ/', vi: 'mỗi (/iː/)' }
+      ], 'C', 'healthy có ea là /e/, theo đáp án đề C khác nhóm còn lại.', { A: '/iː/', B: '/ɜː/', D: '/iː/' }),
+      mcq('C', 4, 'I', 'Pronunciation: camping / salad / care / active.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'camping', ipa: '/ˈkæmpɪŋ/', vi: 'cắm trại (/æ/)' },
+        { key: 'B', text: 'salad', ipa: '/ˈsæləd/', vi: 'rau trộn (/æ/)' },
+        { key: 'C', text: 'care', ipa: '/keə/', vi: 'quan tâm (/eə/)' },
+        { key: 'D', text: 'active', ipa: '/ˈæktɪv/', vi: 'năng động (/æ/)' }
+      ], 'C', 'care có are là /eə/, còn lại /æ/.', { A: '/æ/', B: '/æ/', D: '/æ/' }),
+      mcq('C', 5, 'II', 'Stress: hobby / guitar / photo / garden.', 'Chọn từ có trọng âm khác:', [
+        { key: 'A', text: 'hobby', ipa: '/ˈhɒbi/', vi: 'sở thích (âm 1)' },
+        { key: 'B', text: 'guitar', ipa: '/ɡɪˈtɑː/', vi: 'đàn ghi-ta (âm 2)' },
+        { key: 'C', text: 'photo', ipa: '/ˈfəʊtəʊ/', vi: 'ảnh (âm 1)' },
+        { key: 'D', text: 'garden', ipa: '/ˈɡɑːdn/', vi: 'vườn (âm 1)' }
+      ], 'B', 'guitar nhấn âm 2, còn lại âm 1.', { A: 'âm 1', C: 'âm 1', D: 'âm 1' }),
+      mcq('C', 6, 'II', 'Stress: recycle / important / energy / pollution.', 'Chọn từ có trọng âm khác:', [
+        { key: 'A', text: 'recycle', ipa: '/ˌriːˈsaɪkl/', vi: 'tái chế (âm 2)' },
+        { key: 'B', text: 'important', ipa: '/ɪmˈpɔːtnt/', vi: 'quan trọng (âm 2)' },
+        { key: 'C', text: 'energy', ipa: '/ˈenədʒi/', vi: 'năng lượng (âm 1)' },
+        { key: 'D', text: 'pollution', ipa: '/pəˈluːʃn/', vi: 'ô nhiễm (âm 2)' }
+      ], 'C', 'energy nhấn âm 1, còn lại âm 2.', { A: 'âm 2', B: 'âm 2', D: 'âm 2' }),
+      mcq('C', 7, 'II', 'Thank you for helping us clean up the playground! — ______', 'Cảm ơn đã giúp dọn sân chơi! — ______', [
+        { key: 'A', text: 'Yes, I would love to.', ipa: '/jes aɪ wʊd lʌv tuː/', vi: 'Vâng, tôi rất thích.' },
+        { key: 'B', text: 'Not at all. I couldn’t help.', ipa: '/nɒt æt ɔːl .../', vi: 'Không có gì. Tôi không giúp được.' },
+        { key: 'C', text: 'I don’t like playing there.', ipa: '/aɪ dəʊnt laɪk .../', vi: 'Tôi không thích chơi ở đó.' },
+        { key: 'D', text: 'Don’t mention it. Happy to help!', ipa: '/dəʊnt ˈmenʃn ɪt .../', vi: 'Đừng ngại. Rất vui được giúp!' }
+      ], 'D', 'Đáp lại lời cảm ơn tự nhiên nhất: Don’t mention it. Happy to help!', { A: 'dùng cho lời mời.', B: 'mâu thuẫn.', C: 'không lịch sự.' }),
+      mcq('C', 8, 'II', 'Would you like to join our park clean-up this Sunday? — ______', 'Bạn có muốn tham gia dọn công viên Chủ nhật này không? — ______', [
+        { key: 'A', text: 'Yes, I’d love to. What time does it start?', ipa: '/jes aɪd lʌv tuː .../', vi: 'Vâng, mình rất thích. Mấy giờ bắt đầu?' },
+        { key: 'B', text: 'No, you shouldn’t do that.', ipa: '/nəʊ juː ʃʊdnt .../', vi: 'Không, bạn không nên làm vậy.' },
+        { key: 'C', text: 'Congratulations on your clean-up!', ipa: '/kənˌɡrætʃuˈleɪʃnz .../', vi: 'Chúc mừng buổi dọn dẹp!' },
+        { key: 'D', text: 'It is not my fault at all.', ipa: '/ɪt ɪz nɒt maɪ fɔːlt/', vi: 'Đó không phải lỗi của tôi.' }
+      ], 'A', 'Nhận lời mời và hỏi giờ bắt đầu.', { B: 'thô lỗ.', C: 'không hợp ngữ cảnh.', D: 'không liên quan.' }),
+      mcq('C', 9, 'II', 'Do we have ______ potatoes left for dinner? — Yes, there are ______ in the basket.', 'Còn ______ khoai tây cho bữa tối không? — Có, còn ______ trong rổ.', [
+        { key: 'A', text: 'much / any', ipa: '/mʌtʃ / ˈeni/', vi: 'nhiều / nào' },
+        { key: 'B', text: 'any / some', ipa: '/ˈeni / sʌm/', vi: 'nào / một vài' },
+        { key: 'C', text: 'some / much', ipa: '/sʌm / mʌtʃ/', vi: 'một vài / nhiều' },
+        { key: 'D', text: 'a / some', ipa: '/ə / sʌm/', vi: 'một / một vài' }
+      ], 'B', 'Câu hỏi số nhiều dùng any; câu trả lời khẳng định số nhiều dùng some.', { A: 'sai cả hai.', C: 'sai cả hai.', D: 'sai vế đầu.' }),
+      mcq('C', 10, 'II', 'When you ride a motorbike, you should always wear a ______.', 'Khi chạy xe máy, bạn nên luôn đội ______.', [
+        { key: 'A', text: 'sunhat', ipa: '/ˈsʌnhæt/', vi: 'mũ rộng vành' },
+        { key: 'B', text: 'helmet', ipa: '/ˈhelmɪt/', vi: 'mũ bảo hiểm' },
+        { key: 'C', text: 'lip balm', ipa: '/ˈlɪp bɑːm/', vi: 'son dưỡng' },
+        { key: 'D', text: 'uniform', ipa: '/ˈjuːnɪfɔːm/', vi: 'đồng phục' }
+      ], 'B', 'An toàn giao thông xe máy → helmet (mũ bảo hiểm).', { A: 'không bảo vệ đầu khi tai nạn.', C: 'dưỡng môi.', D: 'đồng phục.' }),
+      mcq('C', 11, 'II', 'Yesterday, we ______ donated food and sorted warm clothes...', 'Hôm qua, chúng em ______ thực phẩm quyên góp và phân loại quần áo ấm...', [
+        { key: 'A', text: 'collect', ipa: '/kəˈlekt/', vi: 'thu thập' },
+        { key: 'B', text: 'collects', ipa: '/kəˈlekts/', vi: 'thu thập (số ít)' },
+        { key: 'C', text: 'collected', ipa: '/kəˈlektɪd/', vi: 'đã thu thập' },
+        { key: 'D', text: 'collecting', ipa: '/kəˈlektɪŋ/', vi: 'đang thu thập' }
+      ], 'C', 'Dấu hiệu "Yesterday" → quá khứ đơn: collected.', { A: 'hiện tại.', B: 'sai chủ ngữ.', D: 'thiếu trợ động từ.' }),
+      mcq('C', 12, 'II', 'He shouldn’t ______ fast food every day...', 'Anh ấy không nên ______ đồ ăn nhanh mỗi ngày...', [
+        { key: 'A', text: 'eat', ipa: '/iːt/', vi: 'ăn' },
+        { key: 'B', text: 'eating', ipa: '/ˈiːtɪŋ/', vi: 'ăn (V-ing)' },
+        { key: 'C', text: 'ate', ipa: '/eɪt/', vi: 'đã ăn' },
+        { key: 'D', text: 'to eat', ipa: '/tuː iːt/', vi: 'để ăn' }
+      ], 'A', 'Sau shouldn’t dùng động từ nguyên mẫu eat.', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('C', 13, 'II', 'It takes us about 20 minutes to go to school ______ bus every morning.', 'Mỗi sáng đi học ______ xe buýt mất khoảng 20 phút.', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'by', ipa: '/baɪ/', vi: 'bằng (phương tiện)' },
+        { key: 'D', text: 'at', ipa: '/æt/', vi: 'tại' }
+      ], 'C', 'Phương tiện không có mạo từ đứng sau by → by bus.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('C', 14, 'III', 'Find the error: There isn’t (A) some (B) curry powder left (C) in the kitchen cupboard (D).', 'Tìm lỗi sai trong câu phủ định.', [
+        { key: 'A', text: 'There isn’t', ipa: '/ðeər ˈɪznt/', vi: 'không có' },
+        { key: 'B', text: 'some', ipa: '/sʌm/', vi: 'một ít (sai ở phủ định)' },
+        { key: 'C', text: 'left', ipa: '/left/', vi: 'còn lại' },
+        { key: 'D', text: 'kitchen cupboard', ipa: '/ˈkɪtʃɪn ˈkʌbəd/', vi: 'tủ bếp' }
+      ], 'B', 'Câu phủ định dùng any, không dùng some.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('C', 15, 'III', 'Find the error: Thank you for (A) tutor (B) the children in (C) maths last weekend (D).', 'Tìm lỗi sai sau giới từ for.', [
+        { key: 'A', text: 'Thank you for', ipa: '/θæŋk juː fɔː/', vi: 'cảm ơn vì' },
+        { key: 'B', text: 'tutor', ipa: '/ˈtjuːtə/', vi: 'dạy kèm (phải là tutoring)' },
+        { key: 'C', text: 'in maths', ipa: '/ɪn mæθs/', vi: 'môn toán' },
+        { key: 'D', text: 'last weekend', ipa: '/lɑːst ˈwiːkend/', vi: 'cuối tuần trước' }
+      ], 'B', 'Sau giới từ "for" dùng V-ing → tutoring.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('C', 16, 'IV', 'Motorists should obey traffic lights and never drive (16) ______ when the streets are crowded.', 'Tài xế nên tuân thủ đèn giao thông và không bao giờ lái xe (16) ______ khi đường đông.', [
+        { key: 'A', text: 'fast', ipa: '/fɑːst/', vi: 'nhanh (tính từ & trạng từ)' },
+        { key: 'B', text: 'faster', ipa: '/ˈfɑːstə/', vi: 'nhanh hơn' },
+        { key: 'C', text: 'fastest', ipa: '/ˈfɑːstɪst/', vi: 'nhanh nhất' },
+        { key: 'D', text: 'fastly', ipa: '/ˈfɑːstli/', vi: '(không tồn tại)' }
+      ], 'A', 'fast vừa là tính từ vừa là trạng từ; không có từ fastly.', { B: 'không so sánh hơn.', C: 'không so sánh nhất.', D: 'sai từ vựng.' }),
+      mcq('C', 17, 'IV', '...we can prevent (17) ______ accidents every year.', '...chúng ta có thể ngăn chặn (17) ______ vụ tai nạn mỗi năm.', [
+        { key: 'A', text: 'much', ipa: '/mʌtʃ/', vi: 'nhiều' },
+        { key: 'B', text: 'a little', ipa: '/ə ˈlɪtl/', vi: 'một ít' },
+        { key: 'C', text: 'many', ipa: '/ˈmeni/', vi: 'nhiều (đếm được số nhiều)' },
+        { key: 'D', text: 'any', ipa: '/ˈeni/', vi: 'nào' }
+      ], 'C', 'accidents đếm được số nhiều trong câu khẳng định → many.', { A: 'không đếm được.', B: 'không đếm được.', D: 'phủ định/nghi vấn.' }),
+      mcq('C', 18, 'V', 'Pronunciation: throughout / therefore / thirsty / thankful.', 'Nâng cao — Chọn từ có "th" phát âm khác:', [
+        { key: 'A', text: 'throughout', ipa: '/θruːˈaʊt/', vi: 'khắp (/θ/)' },
+        { key: 'B', text: 'therefore', ipa: '/ˈðeəfɔː/', vi: 'do đó (/ð/)' },
+        { key: 'C', text: 'thirsty', ipa: '/ˈθɜːsti/', vi: 'khát (/θ/)' },
+        { key: 'D', text: 'thankful', ipa: '/ˈθæŋkfl/', vi: 'biết ơn (/θ/)' }
+      ], 'B', 'therefore là /ð/, còn lại là /θ/.', { A: '/θ/.', C: '/θ/.', D: '/θ/.' }),
+      mcq('C', 19, 'V', 'Pronunciation: knitting / litter / patient / better.', 'Nâng cao — Chọn từ có "t" phát âm khác:', [
+        { key: 'A', text: 'knitting', ipa: '/ˈnɪtɪŋ/', vi: 'đan len (/t/)' },
+        { key: 'B', text: 'litter', ipa: '/ˈlɪtə/', vi: 'xả rác (/t/)' },
+        { key: 'C', text: 'patient', ipa: '/ˈpeɪʃnt/', vi: 'kiên nhẫn (/ʃ/)' },
+        { key: 'D', text: 'better', ipa: '/ˈbetə/', vi: 'tốt hơn (/t/)' }
+      ], 'C', 'patient có "t" biến âm /ʃ/, còn lại /t/.', { A: '/t/.', B: '/t/.', D: '/t/.' }),
+      mcq('C', 20, 'V', 'Not only ______ fast food cause stomach aches, ______ eating too much sugar also leads to serious health problems.', 'Không những ______ đồ ăn nhanh gây đau bụng, ______ ăn nhiều đường cũng dẫn đến bệnh.', [
+        { key: 'A', text: 'does / but', ipa: '/dʌz / bʌt/', vi: 'trợ động từ / mà' },
+        { key: 'B', text: 'do / and', ipa: '/duː / ænd/', vi: 'sai số ít / và' },
+        { key: 'C', text: 'is / but', ipa: '/ɪz / bʌt/', vi: 'tobe / mà' },
+        { key: 'D', text: 'does / so', ipa: '/dʌz / səʊ/', vi: 'trợ động từ / nên' }
+      ], 'A', 'Đảo ngữ Not only + does + S + V ... but (also) ...', { B: 'sai trợ động từ & liên từ.', C: 'sai tobe với động từ cause.', D: 'so không đi với Not only.' }),
+      mcq('C', 21, 'VI', 'What does the sign mean?', 'Biển báo cấm đỗ xe có nghĩa là gì?', [
+        { key: 'A', text: 'You can park here for free.', ipa: '/juː kæn pɑːk hɪə .../', vi: 'Đỗ xe miễn phí.' },
+        { key: 'B', text: 'You must not park your car here.', ipa: '/juː mʌst nɒt pɑːk .../', vi: 'Bạn không được đỗ xe ở đây.' },
+        { key: 'C', text: 'Only bicycles can park here.', ipa: '/ˈəʊnli ˈbaɪsɪklz .../', vi: 'Chỉ xe đạp được đỗ.' },
+        { key: 'D', text: 'Parking lot ahead.', ipa: '/ˈpɑːkɪŋ lɒt əˈhed/', vi: 'Bãi đỗ xe phía trước.' }
+      ], 'B', 'Biển cấm đỗ xe (No Parking) = You must not park your car here.', { A: 'sai.', C: 'sai.', D: 'sai.' }, { sign: 'no_parking_c' }),
+      mcq('C', 22, 'VI', 'SCHOOL COOKING CLASS — STARTS AT 5:00 P.M. SHARP — EVERY FRIDAY – NO LATE ENTRY.', 'Thông báo nói gì?', [
+        { key: 'A', text: 'You can arrive anytime after 5:00 p.m.', ipa: '/... ˈɑːftə .../', vi: 'Đến lúc nào sau 5g cũng được.' },
+        { key: 'B', text: 'The class is held on Friday mornings.', ipa: '/... ˈmɔːnɪŋz/', vi: 'Học sáng thứ Sáu.' },
+        { key: 'C', text: 'Students must arrive on time before 5:00 p.m.', ipa: '/... əˈraɪv ɒn taɪm .../', vi: 'Học sinh phải đến đúng giờ trước 5g chiều.' },
+        { key: 'D', text: 'You don\'t need to register for Fridays.', ipa: '/... ˈredʒɪstə .../', vi: 'Không cần đăng ký.' }
+      ], 'C', 'NO LATE ENTRY → phải đến đúng giờ trước 5 p.m.', { A: 'trái nghĩa.', B: '5 p.m. là chiều.', D: 'không nêu.' }),
+      mcq('C', 23, 'VII', 'We sorted and (23) ______ donated food to the elderly.', 'Chúng em phân loại và (23) ______ thực phẩm cho người cao tuổi.', [
+        { key: 'A', text: 'deliver', ipa: '/dɪˈlɪvə/', vi: 'giao' },
+        { key: 'B', text: 'delivers', ipa: '/dɪˈlɪvəz/', vi: 'giao (số ít)' },
+        { key: 'C', text: 'delivered', ipa: '/dɪˈlɪvəd/', vi: 'đã giao' },
+        { key: 'D', text: 'delivering', ipa: '/dɪˈlɪvərɪŋ/', vi: 'đang giao' }
+      ], 'C', 'Song hành với "sorted" (quá khứ đơn) → delivered.', { A: 'sai thì.', B: 'sai thì.', D: 'sai dạng.' }),
+      mcq('C', 24, 'VII', 'Some students cleaned the garden, (24) ______ others read newspapers...', 'Vài bạn dọn vườn, (24) ______ các bạn khác đọc báo...', [
+        { key: 'A', text: 'while', ipa: '/waɪl/', vi: 'trong khi' },
+        { key: 'B', text: 'because', ipa: '/bɪˈkɒz/', vi: 'bởi vì' },
+        { key: 'C', text: 'so', ipa: '/səʊ/', vi: 'nên' },
+        { key: 'D', text: 'unless', ipa: '/ənˈles/', vi: 'trừ khi' }
+      ], 'A', 'Diễn tả hai hành động song song/đối lập → while.', { B: 'sai nghĩa.', C: 'sai nghĩa.', D: 'sai nghĩa.' }),
+      mcq('C', 25, 'VII', 'All the elderly people looked very (25) ______...', 'Tất cả người cao tuổi trông rất (25) ______...', [
+        { key: 'A', text: 'happily', ipa: '/ˈhæpəli/', vi: 'vui vẻ (trạng từ)' },
+        { key: 'B', text: 'happiness', ipa: '/ˈhæpinəs/', vi: 'niềm vui (danh từ)' },
+        { key: 'C', text: 'happy', ipa: '/ˈhæpi/', vi: 'vui vẻ (tính từ)' },
+        { key: 'D', text: 'unhappy', ipa: '/ʌnˈhæpi/', vi: 'không vui' }
+      ], 'C', 'Sau nối từ "look" dùng tính từ happy.', { A: 'trạng từ.', B: 'danh từ.', D: 'sai ngữ cảnh.' }),
+      mcq('C', 26, 'VII', 'We also need to prepare (26) ______ warm clothes for the next trip in winter.', 'Chúng em cũng cần chuẩn bị (26) ______ quần áo ấm cho chuyến đi mùa đông tới.', [
+        { key: 'A', text: 'much', ipa: '/mʌtʃ/', vi: 'nhiều' },
+        { key: 'B', text: 'some', ipa: '/sʌm/', vi: 'một ít/một số' },
+        { key: 'C', text: 'a', ipa: '/ə/', vi: 'một' },
+        { key: 'D', text: 'an', ipa: '/æn/', vi: 'một' }
+      ], 'B', 'warm clothes là danh từ số nhiều khẳng định → some.', { A: 'không đếm được.', C: 'số ít.', D: 'số ít.' }),
+      mcq('C', 27, 'VII', 'Helping others gives us great (27) ______...', 'Giúp đỡ người khác mang lại cho ta (27) ______ lớn...', [
+        { key: 'A', text: 'please', ipa: '/pliːz/', vi: 'làm hài lòng' },
+        { key: 'B', text: 'pleasant', ipa: '/ˈpleznt/', vi: 'dễ chịu' },
+        { key: 'C', text: 'pleasure', ipa: '/ˈpleʒə/', vi: 'niềm vui' },
+        { key: 'D', text: 'pleased', ipa: '/pliːzd/', vi: 'hài lòng' }
+      ], 'C', 'Sau tính từ "great" cần danh từ pleasure.', { A: 'động từ.', B: 'tính từ.', D: 'tính từ.' }),
+      mcq('C', 28, 'VII', '...teaches us to care (28) ______ people around us.', '...dạy ta quan tâm (28) ______ mọi người xung quanh.', [
+        { key: 'A', text: 'about', ipa: '/əˈbaʊt/', vi: 'về, quan tâm tới' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'C', text: 'with', ipa: '/wɪð/', vi: 'với' },
+        { key: 'D', text: 'from', ipa: '/frɒm/', vi: 'từ' }
+      ], 'A', 'Cụm từ: care about sb (quan tâm đến ai).', { B: 'sai giới từ.', C: 'sai giới từ.', D: 'sai giới từ.' }),
+      openQ('C', 29, 'VIII', 'You should eat a ___________________ diet to stay fit and active. (BALANCE)', 'Bạn nên ăn chế độ ___________________ để khỏe mạnh.', ['balanced'], 'balanced', 'Tính từ phân từ: balanced diet (chế độ ăn cân bằng).', 'Không dùng balance.'),
+      openQ('C', 30, 'VIII', 'She made a ___________________ to the local orphanage last week. (DONATE)', 'Cô ấy đã ___________________ cho trại trẻ mồ côi tuần trước.', ['donation'], 'donation', 'Sau mạo từ "a" cần danh từ donation.', 'Không dùng donate.'),
+      openQ('C', 31, 'VIII', 'Riding a bike is more ___________________ than driving a car for short trips. (ECONOMY)', 'Đi xe đạp ___________________ hơn đi ô tô cho quãng ngắn.', ['economical'], 'economical', 'Tính từ so sánh hơn: more economical (tiết kiệm).', 'Không dùng economy.'),
+      openQ('C', 32, 'VIII', 'The ___________________ between city traffic and country roads is very clear. (DIFFERENT)', '___________________ giữa giao thông thành phố và đường quê rất rõ.', ['difference'], 'difference', 'Sau "The" cần danh từ difference.', 'Không dùng different.'),
+      openQ('C', 33, 'VIII', 'Please drive ___________________ because there is a school ahead. (SLOW)', 'Vui lòng lái xe ___________________ vì phía trước có trường học.', ['slowly'], 'slowly', 'Trạng từ bổ nghĩa cho "drive": slowly.', 'Không dùng slow.'),
+      openQ('C', 34, 'VIII', 'Smoking is very ___________________ for your lungs and heart. (HARM)', 'Hút thuốc rất ___________________ cho phổi và tim.', ['harmful'], 'harmful', 'Tính từ sau "is very": harmful (có hại).', 'Không dùng harm.'),
+      openQ('C', 35, 'IX', 'Dictionary [avoid]: To stay healthy, nutritionists advise teenagers to ______________________ late at night.', 'Để khỏe mạnh, chuyên gia khuyên thanh thiếu niên ______________________ khuya.', ['avoid eating'], 'avoid eating', 'avoid + V-ing → avoid eating.', 'Không dùng nguyên mẫu sau avoid.'),
+      openQ('C', 36, 'IX', 'Dictionary [avoid]: Leaving home early helps motorists ______________________ on Monday mornings.', 'Rời nhà sớm giúp tài xế ______________________ sáng thứ Hai.', ['avoid rush hour'], 'avoid rush hour', 'Cụm ví dụ từ điển: avoid rush hour.', 'Đúng 3 từ.'),
+      openQ('C', 37, 'X', 'Rewrite: I like taking the underground better than taking a taxi. → I prefer ______________', 'Viết lại bằng prefer ... to ...', ['i prefer taking the underground to taking a taxi'], 'I prefer taking the underground to taking a taxi.', 'prefer + V-ing + to + V-ing.', 'Không dùng than.'),
+      openQ('C', 38, 'X', 'Rewrite: Let\'s collect old books and donate them to the local hospital. → How about ______________', 'Viết lại bằng How about ...?', ['how about collecting old books and donating them to the local hospital'], 'How about collecting old books and donating them to the local hospital?', 'How about + V-ing ...?', 'Không dùng nguyên mẫu.'),
+      openQ('C', 39, 'X', 'Rewrite: The students are proud of their volunteer work at the local hospital. → The students take ______________', 'Viết lại bằng take pride in.', ['the students take pride in their volunteer work at the local hospital'], 'The students take pride in their volunteer work at the local hospital.', 'be proud of = take pride in.', 'Không giữ proud.'),
+      openQ('C', 40, 'X', 'Rewrite: She finds travelling by tram in Hong Kong interesting. → It is ______________', 'Viết lại bằng It is adj for sb to V.', ['it is interesting for her to travel by tram in hong kong'], 'It is interesting for her to travel by tram in Hong Kong.', 'It is interesting for her to travel...', 'Không giữ V-ing sau to.'),
+
+      // ==================== ĐỀ D (40 câu) ====================
+      mcq('D', 1, 'I', 'Pronunciation: children / chicken / chemistry / teacher.', 'Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'children', ipa: '/ˈtʃɪldrən/', vi: 'trẻ em (/tʃ/)' },
+        { key: 'B', text: 'chicken', ipa: '/ˈtʃɪkɪn/', vi: 'gà (/tʃ/)' },
+        { key: 'C', text: 'chemistry', ipa: '/ˈkemɪstri/', vi: 'hóa học (/k/)' },
+        { key: 'D', text: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên (/tʃ/)' }
+      ], 'C', 'chemistry là /k/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', D: '/tʃ/' }),
+      mcq('D', 2, 'I', 'Pronunciation: gym / intelligent / garden / technology.', 'Chọn từ có "g" phát âm khác:', [
+        { key: 'A', text: 'gym', ipa: '/dʒɪm/', vi: 'phòng gym (/dʒ/)' },
+        { key: 'B', text: 'intelligent', ipa: '/ɪnˈtelɪdʒənt/', vi: 'thông minh (/dʒ/)' },
+        { key: 'C', text: 'garden', ipa: '/ˈɡɑːdn/', vi: 'vườn (/ɡ/)' },
+        { key: 'D', text: 'technology', ipa: '/tekˈnɒlədʒi/', vi: 'công nghệ (/dʒ/)' }
+      ], 'C', 'garden là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', D: '/dʒ/' }),
+      mcq('D', 3, 'I', 'Pronunciation: January / jelly / which / juice.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'January', ipa: '/ˈdʒænjuəri/', vi: 'tháng 1 (/dʒ/)' },
+        { key: 'B', text: 'jelly', ipa: '/ˈdʒeli/', vi: 'thạch (/dʒ/)' },
+        { key: 'C', text: 'which', ipa: '/wɪtʃ/', vi: 'nào (/tʃ/)' },
+        { key: 'D', text: 'juice', ipa: '/dʒuːs/', vi: 'nước ép (/dʒ/)' }
+      ], 'C', 'which là /tʃ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', D: '/dʒ/' }),
+      mcq('D', 4, 'I', 'Pronunciation: Manchester / chop / character / lunch.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'Manchester', ipa: '/ˈmæntʃɪstə/', vi: 'Manchester (/tʃ/)' },
+        { key: 'B', text: 'chop', ipa: '/tʃɒp/', vi: 'miếng chặt (/tʃ/)' },
+        { key: 'C', text: 'character', ipa: '/ˈkærəktə/', vi: 'nhân vật (/k/)' },
+        { key: 'D', text: 'lunch', ipa: '/lʌntʃ/', vi: 'bữa trưa (/tʃ/)' }
+      ], 'C', 'character là /k/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', D: '/tʃ/' }),
+      mcq('D', 5, 'II', 'The staff room is ______ the second floor of the building.', 'Phòng giáo viên ở ______ tầng hai của tòa nhà.', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên (tầng)' },
+        { key: 'D', text: 'to', ipa: '/tuː/', vi: 'đến' }
+      ], 'C', 'on the second floor (trên tầng hai).', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('D', 6, 'II', '...she was holding a pocket English dictionary ______ her hands.', '...cô ấy đang cầm cuốn từ điển bỏ túi ______ tay.', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'D', text: 'with', ipa: '/wɪð/', vi: 'với' }
+      ], 'B', 'in one’s hands (trong tay).', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('D', 7, 'II', 'Is their school ______ 32 Vo Van Kiet Avenue?', 'Trường họ ở ______ 32 đại lộ Võ Văn Kiệt phải không?', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'tại (số nhà)' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'A', 'Địa chỉ có số nhà dùng at.', { B: 'sai.', C: 'dùng cho tên đường không số.', D: 'sai.' }),
+      mcq('D', 8, 'II', 'The child is sitting ______ the classroom, looking at the poster ______ the wall.', 'Em bé ngồi ______ lớp, nhìn tấm áp phích ______ tường.', [
+        { key: 'A', text: 'in / on', ipa: '/ɪn / ɒn/', vi: 'trong / trên' },
+        { key: 'B', text: 'on / in', ipa: '/ɒn / ɪn/', vi: 'trên / trong' },
+        { key: 'C', text: 'at / on', ipa: '/æt / ɒn/', vi: 'tại / trên' },
+        { key: 'D', text: 'in / at', ipa: '/ɪn / æt/', vi: 'trong / tại' }
+      ], 'A', 'in the classroom / on the wall.', { B: 'đảo ngược.', C: 'sai vế đầu.', D: 'sai vế sau.' }),
+      mcq('D', 9, 'II', 'Parents usually wait for their children ______ the school gate ______ 11:30 a.m.', 'Phụ huynh thường đợi con ______ cổng trường ______ 11:30 sáng.', [
+        { key: 'A', text: 'in / at', ipa: '/ɪn / æt/', vi: 'trong / lúc' },
+        { key: 'B', text: 'at / at', ipa: '/æt / æt/', vi: 'tại / lúc' },
+        { key: 'C', text: 'on / in', ipa: '/ɒn / ɪn/', vi: 'trên / trong' },
+        { key: 'D', text: 'at / on', ipa: '/æt / ɒn/', vi: 'tại / vào' }
+      ], 'B', 'at the school gate / at 11:30 a.m.', { A: 'sai vế đầu.', C: 'sai cả hai.', D: 'sai vế sau.' }),
+      mcq('D', 10, 'II', 'What do you usually do ______ Tet?', 'Bạn thường làm gì ______ Tết?', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'vào dịp' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'C', 'Dịp lễ dùng at (at Tet).', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('D', 11, 'II', 'I studied ______ that lower secondary school when I was young.', 'Tôi học ______ trường THCS đó khi còn nhỏ.', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'C', text: 'of', ipa: '/ɒv/', vi: 'của' },
+        { key: 'D', text: 'by', ipa: '/baɪ/', vi: 'bằng' }
+      ], 'A', 'at that school (tại ngôi trường đó).', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('D', 12, 'II', 'There are many books ______ the shelves of the school library.', 'Có nhiều sách ______ các kệ của thư viện trường.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'D', text: 'to', ipa: '/tuː/', vi: 'đến' }
+      ], 'C', 'on the shelves (trên kệ).', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('D', 13, 'II', '...are ______ the top floor of the building.', '...ở ______ tầng trên cùng của tòa nhà.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên (tầng)' },
+        { key: 'D', text: 'over', ipa: '/ˈəʊvə/', vi: 'bên trên' }
+      ], 'C', 'on the top floor.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('D', 14, 'III', 'Find the error: Do the children have to (A) do homework on (B) home (C) every evening (D)?', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'have to', ipa: '/hæv tuː/', vi: 'phải' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'trên (sai, phải là at/bỏ)' },
+        { key: 'C', text: 'home', ipa: '/həʊm/', vi: 'nhà' },
+        { key: 'D', text: 'every evening', ipa: '/ˈevri ˈiːvnɪŋ/', vi: 'mỗi tối' }
+      ], 'B', 'Sửa "on" thành "at" (at home).', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('D', 15, 'III', 'Find the error: When you visit (A) my school, you will see (B) many flowers at (C) the school garden (D).', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'visit', ipa: '/ˈvɪzɪt/', vi: 'thăm' },
+        { key: 'B', text: 'will see', ipa: '/wɪl siː/', vi: 'sẽ thấy' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'tại (sai, phải là in)' },
+        { key: 'D', text: 'the school garden', ipa: '/ðə skuːl ˈɡɑːdn/', vi: 'vườn trường' }
+      ], 'C', 'in the school garden (không dùng at).', { A: 'đúng.', B: 'đúng.', D: 'đúng.' }),
+      mcq('D', 16, 'IV', '(16) ______ one would you like, the chicken chop or the pork chop?', 'Bạn thích cái nào (16) ______, sườn gà hay sườn heo?', [
+        { key: 'A', text: 'What', ipa: '/wɒt/', vi: 'Cái gì' },
+        { key: 'B', text: 'Which', ipa: '/wɪtʃ/', vi: 'Cái nào (trong lựa chọn có hạn)' },
+        { key: 'C', text: 'Where', ipa: '/weə/', vi: 'Ở đâu' },
+        { key: 'D', text: 'When', ipa: '/wen/', vi: 'Khi nào' }
+      ], 'B', 'Chọn giữa 2 món cụ thể → Which one.', { A: 'không giới hạn.', C: 'nơi chốn.', D: 'thời gian.' }),
+      mcq('D', 17, 'IV', 'Which one is (17) ______? — I think the chicken chop is.', 'Cái nào (17) ______ hơn?', [
+        { key: 'A', text: 'good', ipa: '/ɡʊd/', vi: 'ngon/tốt' },
+        { key: 'B', text: 'well', ipa: '/wel/', vi: 'giỏi/tốt' },
+        { key: 'C', text: 'better', ipa: '/ˈbetə/', vi: 'ngon hơn/tốt hơn' },
+        { key: 'D', text: 'best', ipa: '/best/', vi: 'ngon nhất' }
+      ], 'C', 'So sánh giữa 2 món → better.', { A: 'nguyên cấp.', B: 'trạng từ.', D: 'so sánh nhất.' }),
+      mcq('D', 18, 'V', 'Pronunciation: change / schedule / cheese / child.', 'Nâng cao — Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'change', ipa: '/tʃeɪndʒ/', vi: 'thay đổi (/tʃ/)' },
+        { key: 'B', text: 'schedule', ipa: '/ˈʃedjuːl/', vi: 'lịch trình (/k/ hoặc /ʃ/)' },
+        { key: 'C', text: 'cheese', ipa: '/tʃiːz/', vi: 'phô mai (/tʃ/)' },
+        { key: 'D', text: 'child', ipa: '/tʃaɪld/', vi: 'trẻ em (/tʃ/)' }
+      ], 'B', 'schedule khác nhóm /tʃ/ của A, C, D.', { A: '/tʃ/.', C: '/tʃ/.', D: '/tʃ/.' }),
+      mcq('D', 19, 'V', 'Pronunciation: village / general / gift / energy.', 'Nâng cao — Chọn từ có "g" phát âm khác:', [
+        { key: 'A', text: 'village', ipa: '/ˈvɪlɪdʒ/', vi: 'làng (/dʒ/)' },
+        { key: 'B', text: 'general', ipa: '/ˈdʒenrəl/', vi: 'chung (/dʒ/)' },
+        { key: 'C', text: 'gift', ipa: '/ɡɪft/', vi: 'món quà (/ɡ/)' },
+        { key: 'D', text: 'energy', ipa: '/ˈenədʒi/', vi: 'năng lượng (/dʒ/)' }
+      ], 'C', 'gift là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/.', B: '/dʒ/.', D: '/dʒ/.' }),
+      mcq('D', 20, 'V', 'I\'m free ______ the fifteenth of March, and I\'ll be very busy ______ April.', 'Tôi rảnh ______ 15 tháng 3, và bận ______ tháng 4.', [
+        { key: 'A', text: 'in / on', ipa: '/ɪn / ɒn/', vi: 'trong / trên' },
+        { key: 'B', text: 'on / in', ipa: '/ɒn / ɪn/', vi: 'vào / trong' },
+        { key: 'C', text: 'at / in', ipa: '/æt / ɪn/', vi: 'lúc / trong' },
+        { key: 'D', text: 'on / at', ipa: '/ɒn / æt/', vi: 'vào / tại' }
+      ], 'B', 'Ngày cụ thể dùng on; tháng dùng in.', { A: 'sai cả hai.', C: 'sai vế đầu.', D: 'sai vế sau.' }),
+      mcq('D', 21, 'VI', 'What does the sign mean?', 'Biển báo SILENCE IN THE LIBRARY có nghĩa là gì?', [
+        { key: 'A', text: 'You should talk loudly in the library.', ipa: '/... ˈlaʊdli .../', vi: 'Nói to trong thư viện.' },
+        { key: 'B', text: 'You must keep quiet in the library.', ipa: '/juː mʌst kiːp ˈkwaɪət .../', vi: 'Bạn phải giữ yên lặng trong thư viện.' },
+        { key: 'C', text: 'The library is closed today.', ipa: '/... kləʊzd .../', vi: 'Thư viện đóng cửa.' },
+        { key: 'D', text: 'You can\'t borrow books here.', ipa: '/... ˈbɒrəʊ .../', vi: 'Không được mượn sách.' }
+      ], 'B', 'SILENCE = giữ yên lặng (keep quiet).', { A: 'trái nghĩa.', C: 'sai.', D: 'sai.' }, { sign: 'silence_d' }),
+      mcq('D', 22, 'VI', 'SCHOOL MEETING — ON WEDNESDAY AFTERNOON — AT HALF PAST TWO (2:30 P.M.)', 'Thông báo nói gì?', [
+        { key: 'A', text: 'The meeting is on Wednesday morning.', ipa: '/... ˈmɔːnɪŋ/', vi: 'Họp sáng thứ Tư.' },
+        { key: 'B', text: 'The meeting starts at 2:30 p.m. on Wednesday.', ipa: '/... 2:30 p.m. .../', vi: 'Cuộc họp bắt đầu lúc 2:30 chiều thứ Tư.' },
+        { key: 'C', text: 'You can meet Alice at Easter.', ipa: '/... ˈiːstə/', vi: 'Gặp Alice dịp Phục sinh.' },
+        { key: 'D', text: 'The meeting is on the twenty-seventh of April.', ipa: '/... ˈeɪprəl/', vi: '27 tháng 4.' }
+      ], 'B', 'Khớp trực tiếp Wednesday afternoon + 2:30 p.m.', { A: 'sai buổi.', C: 'sai.', D: 'sai.' }),
+      mcq('D', 23, 'VII', 'Last year, we had a (23) ______ to Thao Dien Lower Secondary School...', 'Năm ngoái, chúng em có một (23) ______ tới trường THCS Thảo Điền...', [
+        { key: 'A', text: 'visit', ipa: '/ˈvɪzɪt/', vi: 'chuyến thăm' },
+        { key: 'B', text: 'visitor', ipa: '/ˈvɪzɪtə/', vi: 'khách thăm' },
+        { key: 'C', text: 'visiting', ipa: '/ˈvɪzɪtɪŋ/', vi: 'đang thăm' },
+        { key: 'D', text: 'visited', ipa: '/ˈvɪzɪtɪd/', vi: 'đã thăm' }
+      ], 'A', 'Sau "a" cần danh từ visit.', { B: 'người.', C: 'V-ing.', D: 'động từ quá khứ.' }),
+      mcq('D', 24, 'VII', '...what outdoor (24) ______ the students do there.', '...các hoạt động (24) ______ ngoài trời học sinh làm ở đó.', [
+        { key: 'A', text: 'active', ipa: '/ˈæktɪv/', vi: 'năng động' },
+        { key: 'B', text: 'actively', ipa: '/ˈæktɪvli/', vi: 'tích cực' },
+        { key: 'C', text: 'activity', ipa: '/ækˈtɪvəti/', vi: 'hoạt động (số ít)' },
+        { key: 'D', text: 'activities', ipa: '/ækˈtɪvətiz/', vi: 'các hoạt động (số nhiều)' }
+      ], 'D', 'Danh từ số nhiều: activities.', { A: 'tính từ.', B: 'trạng từ.', C: 'số ít.' }),
+      mcq('D', 25, 'VII', '...we were surprised to see that the (25) ______ could interact with us easily.', '...chúng em ngạc nhiên khi thấy các (25) ______ tương tác dễ dàng.', [
+        { key: 'A', text: 'teachers', ipa: '/ˈtiːtʃəz/', vi: 'giáo viên' },
+        { key: 'B', text: 'students', ipa: '/ˈstjuːdnts/', vi: 'học sinh' },
+        { key: 'C', text: 'parents', ipa: '/ˈpeərənts/', vi: 'phụ huynh' },
+        { key: 'D', text: 'doctors', ipa: '/ˈdɒktəz/', vi: 'bác sĩ' }
+      ], 'B', 'Ngữ cảnh trường dành cho học sinh khiếm thị → students.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('D', 26, 'VII', 'They enjoyed (26) ______ with us while painting...', 'Các bạn thích (26) ______ với chúng em khi vẽ...', [
+        { key: 'A', text: 'talk', ipa: '/tɔːk/', vi: 'nói chuyện' },
+        { key: 'B', text: 'talked', ipa: '/tɔːkt/', vi: 'đã nói' },
+        { key: 'C', text: 'talking', ipa: '/ˈtɔːkɪŋ/', vi: 'nói chuyện (V-ing)' },
+        { key: 'D', text: 'to talk', ipa: '/tuː tɔːk/', vi: 'để nói' }
+      ], 'C', 'enjoy + V-ing → talking.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('D', 27, 'VII', 'They even (27) ______ some of the English words for fruit.', 'Các bạn thậm chí còn (27) ______ vài từ tiếng Anh về trái cây.', [
+        { key: 'A', text: 'learn', ipa: '/lɜːn/', vi: 'học' },
+        { key: 'B', text: 'learns', ipa: '/lɜːnz/', vi: 'học (số ít)' },
+        { key: 'C', text: 'learnt', ipa: '/lɜːnt/', vi: 'đã học' },
+        { key: 'D', text: 'learning', ipa: '/ˈlɜːnɪŋ/', vi: 'đang học' }
+      ], 'C', 'Quá khứ đơn → learnt.', { A: 'sai thì.', B: 'sai thì.', D: 'sai dạng.' }),
+      mcq('D', 28, 'VII', '...we had a good (28) ______ working with the blind students...', '...chúng em có (28) ______ tốt khi làm việc cùng các bạn...', [
+        { key: 'A', text: 'experience', ipa: '/ɪkˈspɪəriəns/', vi: 'trải nghiệm' },
+        { key: 'B', text: 'homework', ipa: '/ˈhəʊmwɜːk/', vi: 'bài tập' },
+        { key: 'C', text: 'floor', ipa: '/flɔː/', vi: 'tầng' },
+        { key: 'D', text: 'gate', ipa: '/ɡeɪt/', vi: 'cổng' }
+      ], 'A', 'have a good experience (có trải nghiệm tốt).', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      openQ('D', 29, 'VIII', 'She is an ______________ student who always gets high marks in maths. (INTELLIGENCE)', 'Cô ấy là học sinh ______________.', ['intelligent'], 'intelligent', 'Tính từ: intelligent (thông minh).', 'Không dùng intelligence.'),
+      openQ('D', 30, 'VIII', 'Our school organizes many outdoor ______________ for students every semester. (ACTIVE)', 'Trường tổ chức nhiều ______________ ngoài trời.', ['activities'], 'activities', 'Danh từ số nhiều: activities.', 'Không dùng active.'),
+      openQ('D', 31, 'VIII', 'Modern ______________ helps students learn English more easily. (TECHNOLOGICAL)', '______________ hiện đại giúp học tiếng Anh dễ hơn.', ['technology'], 'technology', 'Danh từ: technology (công nghệ).', 'Không dùng technological.'),
+      openQ('D', 32, 'VIII', 'Teachers\' Day is a special ______________ in Viet Nam on November 20th. (CELEBRATE)', 'Ngày Nhà giáo là ______________ đặc biệt.', ['celebration'], 'celebration', 'Danh từ: celebration (lễ kỷ niệm).', 'Không dùng celebrate.'),
+      openQ('D', 33, 'VIII', 'The children enjoyed ______________ with the blind students during the visit. (INTERACT)', 'Các em thích ______________ với học sinh khiếm thị.', ['interacting'], 'interacting', 'enjoy + V-ing → interacting.', 'Không dùng interact.'),
+      openQ('D', 34, 'VIII', 'We had a ______________ experience working in our community last year. (MEAN)', 'Chúng em có trải nghiệm ______________ năm ngoái.', ['meaningful'], 'meaningful', 'Tính từ: meaningful (ý nghĩa).', 'Không dùng mean.'),
+      openQ('D', 35, 'IX', 'Dictionary [experience]: Working at the community centre gave the students ______________________. ', 'Làm việc ở trung tâm cộng đồng mang lại cho học sinh ______________________. ', ['a good experience', 'an unforgettable experience'], 'a good experience / an unforgettable experience', 'Cụm từ điển: a good / unforgettable experience.', 'Đúng 3 từ.'),
+      openQ('D', 36, 'IX', 'Dictionary [experience]: Our new English teacher has five years of ______________________. ', 'Giáo viên tiếng Anh mới có 5 năm ______________________. ', ['teaching experience'], 'teaching experience', 'Cụm từ điển: teaching experience.', 'Đúng 2 từ.'),
+      openQ('D', 37, 'X', 'Make question: Quoc Hoc - Hue is in the centre of Hue City. → Where ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['where is quoc hoc - hue', 'where is quoc hoc hue'], 'Where is Quoc Hoc - Hue?', 'Đảo tobe "is" lên trước chủ ngữ sau Where.', 'Không quên dấu hỏi.'),
+      openQ('D', 38, 'X', 'Make question: Her classroom is on the third floor. → Where ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['where is her classroom'], 'Where is her classroom?', 'Where + is + her classroom?', 'Không quên dấu hỏi.'),
+      openQ('D', 39, 'X', 'Make question: They celebrate Teachers\' Day on November 20th. → When ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['when do they celebrate teachers day', 'when do they celebrate teachers\' day'], 'When do they celebrate Teachers\' Day?', 'Hiện tại đơn số nhiều → trợ động từ do.', 'Không chia celebrate.'),
+      openQ('D', 40, 'X', 'Make question: They built my school thirty years ago. → When ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['when did they build your school'], 'When did they build your school?', 'Quá khứ đơn → did + build; my → your.', 'Không dùng built sau did.'),
+
+      // ==================== ĐỀ E (40 câu) ====================
+      mcq('E', 1, 'I', 'Pronunciation: children / chicken / teacher / school.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'children', ipa: '/ˈtʃɪldrən/', vi: 'trẻ em (/tʃ/)' },
+        { key: 'B', text: 'chicken', ipa: '/ˈtʃɪkɪn/', vi: 'gà (/tʃ/)' },
+        { key: 'C', text: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên (/tʃ/)' },
+        { key: 'D', text: 'school', ipa: '/skuːl/', vi: 'trường (/k/)' }
+      ], 'D', 'school là /k/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', C: '/tʃ/' }),
+      mcq('E', 2, 'I', 'Pronunciation: gym / intelligent / game / orange.', 'Chọn từ có "g" phát âm khác:', [
+        { key: 'A', text: 'gym', ipa: '/dʒɪm/', vi: 'gym (/dʒ/)' },
+        { key: 'B', text: 'intelligent', ipa: '/ɪnˈtelɪdʒənt/', vi: 'thông minh (/dʒ/)' },
+        { key: 'C', text: 'game', ipa: '/ɡeɪm/', vi: 'trò chơi (/ɡ/)' },
+        { key: 'D', text: 'orange', ipa: '/ˈɒrɪndʒ/', vi: 'cam (/dʒ/)' }
+      ], 'C', 'game là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', D: '/dʒ/' }),
+      mcq('E', 3, 'I', 'Pronunciation: January / jelly / jacket / which.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'January', ipa: '/ˈdʒænjuəri/', vi: 'tháng 1 (/dʒ/)' },
+        { key: 'B', text: 'jelly', ipa: '/ˈdʒeli/', vi: 'thạch (/dʒ/)' },
+        { key: 'C', text: 'jacket', ipa: '/ˈdʒækɪt/', vi: 'áo khoác (/dʒ/)' },
+        { key: 'D', text: 'which', ipa: '/wɪtʃ/', vi: 'nào (/tʃ/)' }
+      ], 'D', 'which là /tʃ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', C: '/dʒ/' }),
+      mcq('E', 4, 'I', 'Pronunciation: Manchester / chop / chef / chair.', 'Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'Manchester', ipa: '/ˈmæntʃɪstə/', vi: 'Manchester (/tʃ/)' },
+        { key: 'B', text: 'chop', ipa: '/tʃɒp/', vi: 'sườn (/tʃ/)' },
+        { key: 'C', text: 'chef', ipa: '/ʃef/', vi: 'đầu bếp (/ʃ/)' },
+        { key: 'D', text: 'chair', ipa: '/tʃeə/', vi: 'ghế (/tʃ/)' }
+      ], 'C', 'chef là /ʃ/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', D: '/tʃ/' }),
+      mcq('E', 5, 'II', 'Our school is ______ the centre of the city...', 'Trường ở ______ trung tâm thành phố...', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'D', text: 'to', ipa: '/tuː/', vi: 'đến' }
+      ], 'A', 'in the centre of.', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 6, 'II', 'The science laboratories are ______ the second floor...', 'Phòng thí nghiệm ở ______ tầng hai...', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'D', text: 'over', ipa: '/ˈəʊvə/', vi: 'bên trên' }
+      ], 'C', 'on the second floor.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 7, 'II', 'I\'m free ______ the fifteenth of March.', 'Tôi rảnh ______ 15 tháng 3.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'trong' }
+      ], 'C', 'Ngày cụ thể dùng on.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 8, 'II', 'I can\'t see you ______ Friday...', 'Tôi không thể gặp bạn ______ thứ Sáu...', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'D', text: 'to', ipa: '/tuː/', vi: 'đến' }
+      ], 'B', 'Thứ trong tuần dùng on.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 9, 'II', 'We will have a school trip ______ April.', 'Chúng ta sẽ đi dã ngoại ______ tháng 4.', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'C', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'D', text: 'by', ipa: '/baɪ/', vi: 'trước' }
+      ], 'C', 'Tháng dùng in.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 10, 'II', 'Let\'s meet ______ half past two at the school gate.', 'Gặp nhau ______ 2:30 ở cổng trường.', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'C', 'Giờ dùng at.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 11, 'II', 'Parents usually wait for their children ______ the school gate...', 'Phụ huynh thường đợi con ______ cổng trường...', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'D', text: 'under', ipa: '/ˈʌndə/', vi: 'dưới' }
+      ], 'C', 'at the school gate.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 12, 'II', 'What would you like for lunch, a chicken chop ______ a pork chop?', 'Bạn muốn ăn trưa gì, sườn gà ______ sườn heo?', [
+        { key: 'A', text: 'and', ipa: '/ænd/', vi: 'và' },
+        { key: 'B', text: 'or', ipa: '/ɔː/', vi: 'hay/hoặc' },
+        { key: 'C', text: 'but', ipa: '/bʌt/', vi: 'nhưng' },
+        { key: 'D', text: 'so', ipa: '/səʊ/', vi: 'nên' }
+      ], 'B', 'Câu hỏi lựa chọn dùng or.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 13, 'II', 'They celebrate Teachers\' Day ______ November 20th every year.', 'Họ kỷ niệm Ngày Nhà giáo ______ 20 tháng 11 hằng năm.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'D', text: 'from', ipa: '/frɒm/', vi: 'từ' }
+      ], 'C', 'Ngày tháng cụ thể dùng on.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 14, 'III', 'Find the error: There are (A) many books in (B) the shelves of the school library (C) today (D).', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'There are', ipa: '/ðeər ɑː/', vi: 'có' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong (sửa thành on)' },
+        { key: 'C', text: 'school library', ipa: '/skuːl ˈlaɪbrəri/', vi: 'thư viện' },
+        { key: 'D', text: 'today', ipa: '/təˈdeɪ/', vi: 'hôm nay' }
+      ], 'B', 'on the shelves, không dùng in.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('E', 15, 'III', 'Find the error: I studied (A) at that lower secondary school on (B) my childhood years (C) in Hue (D).', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'studied', ipa: '/ˈstʌdid/', vi: 'đã học' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'trên (sửa thành during/in)' },
+        { key: 'C', text: 'childhood years', ipa: '/ˈtʃaɪldhʊd jɪəz/', vi: 'thời thơ ấu' },
+        { key: 'D', text: 'in Hue', ipa: '/ɪn hjuː/', vi: 'ở Huế' }
+      ], 'B', 'Dùng during hoặc in với khoảng thời gian tuổi thơ.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('E', 16, 'IV', 'So, that\'s a (16) ______ chop and a glass of (17) ______.', 'Vậy là một miếng sườn (16) ______ và một ly (17) ______.', [
+        { key: 'A', text: 'chicken', ipa: '/ˈtʃɪkɪn/', vi: 'gà' },
+        { key: 'B', text: 'milk', ipa: '/mɪlk/', vi: 'sữa' },
+        { key: 'C', text: 'tea', ipa: '/tiː/', vi: 'trà' },
+        { key: 'D', text: 'water', ipa: '/ˈwɔːtə/', vi: 'nước' }
+      ], 'A', 'chicken chop (sườn gà).', { B: 'không hợp.', C: 'không hợp.', D: 'không hợp.' }),
+      mcq('E', 17, 'IV', '...and a glass of (17) ______.', '...và một ly (17) ______.', [
+        { key: 'A', text: 'apple juice', ipa: '/ˈæpl dʒuːs/', vi: 'nước táo' },
+        { key: 'B', text: 'orange juice', ipa: '/ˈɒrɪndʒ dʒuːs/', vi: 'nước cam' },
+        { key: 'C', text: 'coffee', ipa: '/ˈkɒfi/', vi: 'cà phê' },
+        { key: 'D', text: 'soup', ipa: '/suːp/', vi: 'súp' }
+      ], 'B', 'Jane đã chọn orange juice.', { A: 'sai lựa chọn.', C: 'không nhắc.', D: 'không nhắc.' }),
+      mcq('E', 18, 'V', 'Pronunciation: children / chemist / chicken / teacher.', 'Nâng cao — Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'children', ipa: '/ˈtʃɪldrən/', vi: 'trẻ em (/tʃ/)' },
+        { key: 'B', text: 'chemist', ipa: '/ˈkemɪst/', vi: 'dược sĩ (/k/)' },
+        { key: 'C', text: 'chicken', ipa: '/ˈtʃɪkɪn/', vi: 'gà (/tʃ/)' },
+        { key: 'D', text: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên (/tʃ/)' }
+      ], 'B', 'chemist là /k/, còn lại /tʃ/.', { A: '/tʃ/', C: '/tʃ/', D: '/tʃ/' }),
+      mcq('E', 19, 'V', 'Pronunciation: technology / intelligent / gate / gym.', 'Nâng cao — Chọn từ có "g" phát âm khác:', [
+        { key: 'A', text: 'technology', ipa: '/tekˈnɒlədʒi/', vi: 'công nghệ (/dʒ/)' },
+        { key: 'B', text: 'intelligent', ipa: '/ɪnˈtelɪdʒənt/', vi: 'thông minh (/dʒ/)' },
+        { key: 'C', text: 'gate', ipa: '/ɡeɪt/', vi: 'cổng (/ɡ/)' },
+        { key: 'D', text: 'gym', ipa: '/dʒɪm/', vi: 'gym (/dʒ/)' }
+      ], 'C', 'gate là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', D: '/dʒ/' }),
+      mcq('E', 20, 'V', 'Let\'s meet ______ Wednesday afternoon ______ half past two...', 'Gặp nhau ______ chiều thứ Tư ______ 2:30...', [
+        { key: 'A', text: 'at / on', ipa: '/æt / ɒn/', vi: 'tại / trên' },
+        { key: 'B', text: 'on / at', ipa: '/ɒn / æt/', vi: 'vào / lúc' },
+        { key: 'C', text: 'in / at', ipa: '/ɪn / æt/', vi: 'trong / lúc' },
+        { key: 'D', text: 'on / in', ipa: '/ɒn / ɪn/', vi: 'vào / trong' }
+      ], 'B', 'on Wednesday afternoon / at half past two.', { A: 'đảo ngược.', C: 'sai vế đầu.', D: 'sai vế sau.' }),
+      mcq('E', 21, 'VI', 'What does the sign mean?', 'Biển báo SAFETY FIRST ON TIME có nghĩa là gì?', [
+        { key: 'A', text: 'Safety is important and you should arrive on time.', ipa: '/ˈseɪfti ɪz ɪmˈpɔːtnt .../', vi: 'An toàn quan trọng và bạn nên đến đúng giờ.' },
+        { key: 'B', text: 'You can be late for every class.', ipa: '/... leɪt .../', vi: 'Trễ mọi tiết.' },
+        { key: 'C', text: 'Safety rules are not necessary at school.', ipa: '/... nɒt ˈnesəsəri .../', vi: 'Không cần quy tắc.' },
+        { key: 'D', text: 'The school gate is closed all day.', ipa: '/... kləʊzd .../', vi: 'Đóng cửa cả ngày.' }
+      ], 'A', 'Khớp trực tiếp SAFETY FIRST + ON TIME.', { B: 'sai.', C: 'sai.', D: 'sai.' }, { sign: 'safety_e' }),
+      mcq('E', 22, 'VI', 'COMMUNITY VISIT NOTICE — FREE ON MARCH 15TH — MEET ALICE AT THE SCHOOL GATE', 'Thông báo nói gì?', [
+        { key: 'A', text: 'Alice is busy on March 15th.', ipa: '/... ˈbɪzi .../', vi: 'Alice bận.' },
+        { key: 'B', text: 'The meeting is planned for March 15th.', ipa: '/... plænd .../', vi: 'Cuộc gặp dự kiến vào ngày 15/3.' },
+        { key: 'C', text: 'The visit takes place in April.', ipa: '/... ˈeɪprəl/', vi: 'Tháng 4.' },
+        { key: 'D', text: 'Students must meet on Friday morning.', ipa: '/... ˈfraɪdeɪ .../', vi: 'Sáng thứ Sáu.' }
+      ], 'B', 'Alice rảnh ngày 15/3 nên hẹn gặp ngày này.', { A: 'trái nghĩa.', C: 'sai tháng.', D: 'sai.' }),
+      mcq('E', 23, 'VII', 'Before the (23) ______, we spent time learning...', 'Trước (23) ______, chúng em tìm hiểu...', [
+        { key: 'A', text: 'visit', ipa: '/ˈvɪzɪt/', vi: 'chuyến thăm' },
+        { key: 'B', text: 'library', ipa: '/ˈlaɪbrəri/', vi: 'thư viện' },
+        { key: 'C', text: 'kitchen', ipa: '/ˈkɪtʃɪn/', vi: 'nhà bếp' },
+        { key: 'D', text: 'market', ipa: '/ˈmɑːkɪt/', vi: 'chợ' }
+      ], 'A', 'visit (chuyến thăm).', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 24, 'VII', '...what outdoor (24) ______ the students do there.', '...các (24) ______ ngoài trời...', [
+        { key: 'A', text: 'subjects', ipa: '/ˈsʌbdʒɪkts/', vi: 'môn học' },
+        { key: 'B', text: 'activities', ipa: '/ækˈtɪvətiz/', vi: 'hoạt động' },
+        { key: 'C', text: 'meals', ipa: '/miːlz/', vi: 'bữa ăn' },
+        { key: 'D', text: 'uniforms', ipa: '/ˈjuːnɪfɔːmz/', vi: 'đồng phục' }
+      ], 'B', 'outdoor activities.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 25, 'VII', '...the students could (25) ______ with us easily.', '...học sinh có thể (25) ______ dễ dàng.', [
+        { key: 'A', text: 'interact', ipa: '/ˌɪntərˈækt/', vi: 'tương tác' },
+        { key: 'B', text: 'fight', ipa: '/faɪt/', vi: 'đánh nhau' },
+        { key: 'C', text: 'hide', ipa: '/haɪd/', vi: 'trốn' },
+        { key: 'D', text: 'forget', ipa: '/fəˈɡet/', vi: 'quên' }
+      ], 'A', 'interact with us.', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('E', 26, 'VII', 'They enjoyed (26) ______ with us...', 'Họ thích (26) ______ với chúng em...', [
+        { key: 'A', text: 'talk', ipa: '/tɔːk/', vi: 'nói' },
+        { key: 'B', text: 'talked', ipa: '/tɔːkt/', vi: 'đã nói' },
+        { key: 'C', text: 'talking', ipa: '/ˈtɔːkɪŋ/', vi: 'nói chuyện (V-ing)' },
+        { key: 'D', text: 'to talk', ipa: '/tuː tɔːk/', vi: 'để nói' }
+      ], 'C', 'enjoy + V-ing.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('E', 27, 'VII', 'They even (27) ______ some of the English words...', 'Họ thậm chí (27) ______ vài từ...', [
+        { key: 'A', text: 'learnt', ipa: '/lɜːnt/', vi: 'đã học' },
+        { key: 'B', text: 'forgot', ipa: '/fəˈɡɒt/', vi: 'đã quên' },
+        { key: 'C', text: 'sold', ipa: '/səʊld/', vi: 'đã bán' },
+        { key: 'D', text: 'broke', ipa: '/brəʊk/', vi: 'đã làm vỡ' }
+      ], 'A', 'learnt (đã học).', { B: 'sai nghĩa.', C: 'sai nghĩa.', D: 'sai nghĩa.' }),
+      mcq('E', 28, 'VII', '...we had a good (28) ______ working with the blind students...', '...chúng em có (28) ______ tốt...', [
+        { key: 'A', text: 'mistake', ipa: '/mɪˈsteɪk/', vi: 'lỗi' },
+        { key: 'B', text: 'experience', ipa: '/ɪkˈspɪəriəns/', vi: 'trải nghiệm' },
+        { key: 'C', text: 'noise', ipa: '/nɔɪz/', vi: 'tiếng ồn' },
+        { key: 'D', text: 'weather', ipa: '/ˈweðə/', vi: 'thời tiết' }
+      ], 'B', 'good experience.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      openQ('E', 29, 'VIII', 'He is an ______________ boy who always answers questions quickly. (INTELLIGENCE)', 'Cậu bé ______________.', ['intelligent'], 'intelligent', 'Tính từ intelligent.', 'Không dùng intelligence.'),
+      openQ('E', 30, 'VIII', 'Our school has many ______________ in the garden and playground. (FLOWER)', 'Trường có nhiều ______________.', ['flowers'], 'flowers', 'Danh từ số nhiều flowers.', 'Không dùng số ít.'),
+      openQ('E', 31, 'VIII', 'They spent time ______________ about outdoor activities before the trip. (LEARN)', 'Họ dành thời gian ______________.', ['learning'], 'learning', 'spend time + V-ing → learning.', 'Không dùng learn.'),
+      openQ('E', 32, 'VIII', 'The blind students interacted ______________ with our volunteer group. (EASY)', 'Tương tác ______________.', ['easily'], 'easily', 'Trạng từ easily.', 'Không dùng easy.'),
+      openQ('E', 33, 'VIII', 'Making paper art is a very ______________ activity for students. (CREATE)', 'Hoạt động ______________.', ['creative'], 'creative', 'Tính từ creative.', 'Không dùng create.'),
+      openQ('E', 34, 'VIII', 'We had a ______________ visit to Thao Dien Lower Secondary School. (SUCCESS)', 'Chuyến thăm ______________.', ['successful'], 'successful', 'Tính từ successful.', 'Không dùng success.'),
+      openQ('E', 35, 'IX', 'Dictionary [visit]: Last year, our class had a memorable ______________________ the school for blind students.', 'Năm ngoái lớp có ______________________ đáng nhớ.', ['visit to'], 'visit to', 'visit to + địa điểm.', 'Đúng 2 từ.'),
+      openQ('E', 36, 'IX', 'Dictionary [visit]: On weekends, many families like to ______________________ in the countryside.', 'Cuối tuần nhiều gia đình thích ______________________ ở quê.', ['visit our', 'visit relatives'], 'visit our', 'Động từ visit + tân ngữ.', 'Đúng 2 từ.'),
+      openQ('E', 37, 'X', 'Make question: Quoc Hoc - Hue is in the centre of Hue City. → ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['where is quoc hoc - hue', 'where is quoc hoc hue'], 'Where is Quoc Hoc - Hue?', 'Where + is + Quoc Hoc - Hue?', 'Nhớ dấu hỏi.'),
+      openQ('E', 38, 'X', 'Make question: Her classroom is on the third floor. → ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['where is her classroom'], 'Where is her classroom?', 'Where + is + her classroom?', 'Nhớ dấu hỏi.'),
+      openQ('E', 39, 'X', 'Make question: They celebrate Teachers\' Day on November 20th. → ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['when do they celebrate teachers day', 'when do they celebrate teachers\' day'], 'When do they celebrate Teachers\' Day?', 'When + do + they + celebrate Teachers\' Day?', 'Nhớ dấu hỏi.'),
+      openQ('E', 40, 'X', 'Make question: They built my school thirty years ago. → ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['when did they build your school'], 'When did they build your school?', 'When + did + they + build your school?', 'Nhớ dấu hỏi.'),
+
+      // ==================== ĐỀ F (40 câu) ====================
+      mcq('F', 1, 'I', 'Pronunciation: glass / gym / orange / juice.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'glass', ipa: '/ɡlɑːs/', vi: 'ly/kính (/ɡ/)' },
+        { key: 'B', text: 'gym', ipa: '/dʒɪm/', vi: 'gym (/dʒ/)' },
+        { key: 'C', text: 'orange', ipa: '/ˈɒrɪndʒ/', vi: 'cam (/dʒ/)' },
+        { key: 'D', text: 'juice', ipa: '/dʒuːs/', vi: 'nước ép (/dʒ/)' }
+      ], 'A', 'glass là /ɡ/, còn lại /dʒ/.', { B: '/dʒ/', C: '/dʒ/', D: '/dʒ/' }),
+      mcq('F', 2, 'I', 'Pronunciation: chicken / chop / character / teacher.', 'Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'chicken', ipa: '/ˈtʃɪkɪn/', vi: 'gà (/tʃ/)' },
+        { key: 'B', text: 'chop', ipa: '/tʃɒp/', vi: 'sườn (/tʃ/)' },
+        { key: 'C', text: 'character', ipa: '/ˈkærəktə/', vi: 'nhân vật (/k/)' },
+        { key: 'D', text: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên (/tʃ/)' }
+      ], 'C', 'character là /k/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', D: '/tʃ/' }),
+      mcq('F', 3, 'I', 'Pronunciation: children / which / chef / Manchester.', 'Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'children', ipa: '/ˈtʃɪldrən/', vi: 'trẻ em (/tʃ/)' },
+        { key: 'B', text: 'which', ipa: '/wɪtʃ/', vi: 'nào (/tʃ/)' },
+        { key: 'C', text: 'chef', ipa: '/ʃef/', vi: 'đầu bếp (/ʃ/)' },
+        { key: 'D', text: 'Manchester', ipa: '/ˈmæntʃɪstə/', vi: 'Manchester (/tʃ/)' }
+      ], 'C', 'chef là /ʃ/, còn lại /tʃ/.', { A: '/tʃ/', B: '/tʃ/', D: '/tʃ/' }),
+      mcq('F', 4, 'I', 'Pronunciation: jelly / goat / January / intelligent.', 'Chọn từ có phần gạch chân phát âm khác:', [
+        { key: 'A', text: 'jelly', ipa: '/ˈdʒeli/', vi: 'thạch (/dʒ/)' },
+        { key: 'B', text: 'goat', ipa: '/ɡəʊt/', vi: 'dê (/ɡ/)' },
+        { key: 'C', text: 'January', ipa: '/ˈdʒænjuəri/', vi: 'tháng 1 (/dʒ/)' },
+        { key: 'D', text: 'intelligent', ipa: '/ɪnˈtelɪdʒənt/', vi: 'thông minh (/dʒ/)' }
+      ], 'B', 'goat là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/', C: '/dʒ/', D: '/dʒ/' }),
+      mcq('F', 5, 'II', 'I can meet you ______ Friday afternoon.', 'Tôi có thể gặp bạn ______ chiều thứ Sáu.', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'D', text: 'to', ipa: '/tuː/', vi: 'đến' }
+      ], 'B', 'Buổi cụ thể của ngày dùng on.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 6, 'II', 'Alice is going away ______ Easter...', 'Alice đi xa ______ dịp Phục sinh...', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'vào dịp' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'C', 'at Easter.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 7, 'II', 'Shall we meet ______ the twenty-seventh of March?', 'Gặp nhau ______ 27 tháng 3 nhé?', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'C', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'D', text: 'by', ipa: '/baɪ/', vi: 'trước' }
+      ], 'C', 'Ngày cụ thể dùng on.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 8, 'II', 'Let\'s meet at the school library ______ half past two.', 'Gặp ở thư viện ______ 2:30.', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'C', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'A', 'Giờ dùng at.', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 9, 'II', 'Our school year will finish ______ June.', 'Năm học kết thúc ______ tháng 6.', [
+        { key: 'A', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'C', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'D', text: 'with', ipa: '/wɪð/', vi: 'với' }
+      ], 'C', 'Tháng dùng in.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 10, 'II', 'Do you want to drink orange juice ______ apple juice?', 'Bạn muốn uống nước cam ______ nước táo?', [
+        { key: 'A', text: 'but', ipa: '/bʌt/', vi: 'nhưng' },
+        { key: 'B', text: 'or', ipa: '/ɔː/', vi: 'hay/hoặc' },
+        { key: 'C', text: 'so', ipa: '/səʊ/', vi: 'nên' },
+        { key: 'D', text: 'because', ipa: '/bɪˈkɒz/', vi: 'bởi vì' }
+      ], 'B', 'Lựa chọn dùng or.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 11, 'II', 'Students grow many colourful flowers ______ the school garden.', 'Học sinh trồng hoa ______ vườn trường.', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'C', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'D', text: 'from', ipa: '/frɒm/', vi: 'từ' }
+      ], 'C', 'in the school garden.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 12, 'II', 'The poster of the school festival is ______ the wall...', 'Áp phích ở ______ tường...', [
+        { key: 'A', text: 'in', ipa: '/ɪn/', vi: 'trong' },
+        { key: 'B', text: 'on', ipa: '/ɒn/', vi: 'trên' },
+        { key: 'C', text: 'at', ipa: '/æt/', vi: 'tại' },
+        { key: 'D', text: 'under', ipa: '/ˈʌndə/', vi: 'dưới' }
+      ], 'B', 'on the wall.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 13, 'II', 'They built our lower secondary school ______ 1995.', 'Trường được xây ______ năm 1995.', [
+        { key: 'A', text: 'on', ipa: '/ɒn/', vi: 'vào' },
+        { key: 'B', text: 'at', ipa: '/æt/', vi: 'lúc' },
+        { key: 'C', text: 'in', ipa: '/ɪn/', vi: 'trong (năm)' },
+        { key: 'D', text: 'for', ipa: '/fɔː/', vi: 'cho' }
+      ], 'C', 'Năm dùng in.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 14, 'III', 'Find the error: Her classroom (A) is in (B) the third floor (C) of the main building (D).', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'Her classroom', ipa: '/hɜː ˈklɑːsrʊm/', vi: 'lớp cô ấy' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong (sửa thành on)' },
+        { key: 'C', text: 'the third floor', ipa: '/ðə θɜːd flɔː/', vi: 'tầng 3' },
+        { key: 'D', text: 'main building', ipa: '/meɪn ˈbɪldɪŋ/', vi: 'tòa chính' }
+      ], 'B', 'on the third floor.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('F', 15, 'III', 'Find the error: They celebrate (A) Teachers\' Day in (B) November 20th (C) every year (D).', 'Tìm lỗi sai giới từ.', [
+        { key: 'A', text: 'celebrate', ipa: '/ˈselɪbreɪt/', vi: 'kỷ niệm' },
+        { key: 'B', text: 'in', ipa: '/ɪn/', vi: 'trong (sửa thành on)' },
+        { key: 'C', text: 'November 20th', ipa: '/nəʊˈvembə ˈtwentiθ/', vi: '20/11' },
+        { key: 'D', text: 'every year', ipa: '/ˈevri jɪə/', vi: 'hằng năm' }
+      ], 'B', 'on November 20th.', { A: 'đúng.', C: 'đúng.', D: 'đúng.' }),
+      mcq('F', 16, 'IV', 'A (16) ______ of orange juice, please.', 'Một (16) ______ nước cam nhé.', [
+        { key: 'A', text: 'loaf', ipa: '/ləʊf/', vi: 'ổ' },
+        { key: 'B', text: 'glass', ipa: '/ɡlɑːs/', vi: 'ly/cốc' },
+        { key: 'C', text: 'slice', ipa: '/slaɪs/', vi: 'lát' },
+        { key: 'D', text: 'bowl', ipa: '/bəʊl/', vi: 'tô/chén' }
+      ], 'B', 'a glass of orange juice.', { A: 'bánh mì.', C: 'lát.', D: 'tô.' }),
+      mcq('F', 17, 'IV', 'So, (17) ______ a chicken chop and a glass of orange juice.', 'Vậy, (17) ______ sườn gà và một ly nước cam.', [
+        { key: 'A', text: 'this is', ipa: '/ðɪs ɪz/', vi: 'đây là' },
+        { key: 'B', text: 'these are', ipa: '/ðiːz ɑː/', vi: 'đây là (nhiều)' },
+        { key: 'C', text: 'that\'s', ipa: '/ðæts/', vi: 'đó là' },
+        { key: 'D', text: 'those are', ipa: '/ðəʊz ɑː/', vi: 'kia là' }
+      ], 'C', 'that\'s (đó là đơn của bạn).', { A: 'ít tự nhiên hơn.', B: 'sai số.', D: 'sai số.' }),
+      mcq('F', 18, 'V', 'Pronunciation: choir / chair / chess / chalk.', 'Nâng cao — Chọn từ có "ch" phát âm khác:', [
+        { key: 'A', text: 'choir', ipa: '/ˈkwaɪə/', vi: 'dàn hợp xướng (/k/)' },
+        { key: 'B', text: 'chair', ipa: '/tʃeə/', vi: 'ghế (/tʃ/)' },
+        { key: 'C', text: 'chess', ipa: '/tʃes/', vi: 'cờ vua (/tʃ/)' },
+        { key: 'D', text: 'chalk', ipa: '/tʃɔːk/', vi: 'phấn (/tʃ/)' }
+      ], 'A', 'choir là /k/, còn lại /tʃ/.', { B: '/tʃ/', C: '/tʃ/', D: '/tʃ/' }),
+      mcq('F', 19, 'V', 'Pronunciation: jump / jacket / guest / gentle.', 'Nâng cao — Chọn từ có "g/j" phát âm khác:', [
+        { key: 'A', text: 'jump', ipa: '/dʒʌmp/', vi: 'nhảy (/dʒ/)' },
+        { key: 'B', text: 'jacket', ipa: '/ˈdʒækɪt/', vi: 'áo khoác (/dʒ/)' },
+        { key: 'C', text: 'guest', ipa: '/ɡest/', vi: 'khách (/ɡ/)' },
+        { key: 'D', text: 'gentle', ipa: '/ˈdʒentl/', vi: 'nhẹ nhàng (/dʒ/)' }
+      ], 'C', 'guest là /ɡ/, còn lại /dʒ/.', { A: '/dʒ/', B: '/dʒ/', D: '/dʒ/' }),
+      mcq('F', 20, 'V', 'Mark is free ______ the fifteenth of March, ______ he cannot see Alice...', 'Mark rảnh ______ 15/3, ______ không thể gặp Alice...', [
+        { key: 'A', text: 'on / so', ipa: '/ɒn / səʊ/', vi: 'vào / nên' },
+        { key: 'B', text: 'in / but', ipa: '/ɪn / bʌt/', vi: 'trong / nhưng' },
+        { key: 'C', text: 'on / but', ipa: '/ɒn / bʌt/', vi: 'vào / nhưng' },
+        { key: 'D', text: 'at / although', ipa: '/æt / ɔːlˈðəʊ/', vi: 'lúc / mặc dù' }
+      ], 'C', 'on the fifteenth / but (tương phản).', { A: 'sai liên từ.', B: 'sai giới từ.', D: 'sai cả hai.' }),
+      mcq('F', 21, 'VI', 'What does the sign mean?', 'Biển báo NO LITTERING có nghĩa là gì?', [
+        { key: 'A', text: 'You can drop rubbish here.', ipa: '/... drɒp ˈrʌbɪʃ .../', vi: 'Xả rác ở đây.' },
+        { key: 'B', text: 'Do not throw litter in this area.', ipa: '/duː nɒt θrəʊ ˈlɪtə .../', vi: 'Không vứt rác ở khu vực này.' },
+        { key: 'C', text: 'Put your books on the floor.', ipa: '/... flɔː/', vi: 'Đặt sách lên sàn.' },
+        { key: 'D', text: 'Littering is allowed on Fridays.', ipa: '/... əˈlaʊd .../', vi: 'Được xả rác thứ Sáu.' }
+      ], 'B', 'NO LITTERING = cấm xả rác.', { A: 'trái nghĩa.', C: 'sai.', D: 'sai.' }, { sign: 'no_littering_f' }),
+      mcq('F', 22, 'VI', 'SCHOOL VISIT — THAO DIEN LOWER SECONDARY SCHOOL — MEET AT THE GATE AT 7:30 A.M.', 'Thông báo nói gì?', [
+        { key: 'A', text: 'Students will visit the school in the evening.', ipa: '/... ˈiːvnɪŋ/', vi: 'Buổi tối.' },
+        { key: 'B', text: 'Everyone should gather at the gate at 7:30 a.m.', ipa: '/ˈevriwʌn ʃʊd ˈɡæðə .../', vi: 'Mọi người tập trung ở cổng lúc 7:30 sáng.' },
+        { key: 'C', text: 'The visit is cancelled today.', ipa: '/... ˈkænsld .../', vi: 'Bị hủy.' },
+        { key: 'D', text: 'You must go directly to the library.', ipa: '/... ˈlaɪbrəri/', vi: 'Thẳng tới thư viện.' }
+      ], 'B', 'MEET AT THE GATE AT 7:30 A.M.', { A: 'sáng.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 23, 'VII', '...a special school for blind (23) ______.', '...trường đặc biệt cho (23) ______ khiếm thị.', [
+        { key: 'A', text: 'students', ipa: '/ˈstjuːdnts/', vi: 'học sinh' },
+        { key: 'B', text: 'teachers', ipa: '/ˈtiːtʃəz/', vi: 'giáo viên' },
+        { key: 'C', text: 'nurses', ipa: '/ˈnɜːsɪz/', vi: 'y tá' },
+        { key: 'D', text: 'drivers', ipa: '/ˈdraɪvəz/', vi: 'tài xế' }
+      ], 'A', 'students.', { B: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 24, 'VII', '...we had a wonderful (24) ______ to this school.', '...chúng em có (24) ______ tuyệt vời tới trường.', [
+        { key: 'A', text: 'book', ipa: '/bʊk/', vi: 'sách' },
+        { key: 'B', text: 'visit', ipa: '/ˈvɪzɪt/', vi: 'chuyến thăm' },
+        { key: 'C', text: 'wall', ipa: '/wɔːl/', vi: 'tường' },
+        { key: 'D', text: 'gate', ipa: '/ɡeɪt/', vi: 'cổng' }
+      ], 'B', 'visit to.', { A: 'sai.', C: 'sai.', D: 'sai.' }),
+      mcq('F', 25, 'VII', '...love outdoor (25) ______ and arts.', '...thích (25) ______ ngoài trời và nghệ thuật.', [
+        { key: 'A', text: 'dictionaries', ipa: '/ˈdɪkʃnriz/', vi: 'từ điển' },
+        { key: 'B', text: 'shelves', ipa: '/ʃelvz/', vi: 'kệ' },
+        { key: 'C', text: 'activities', ipa: '/ækˈtɪvətiz/', vi: 'hoạt động' },
+        { key: 'D', text: 'holidays', ipa: '/ˈhɒlədeɪz/', vi: 'kỳ nghỉ' }
+      ], 'C', 'outdoor activities.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      mcq('F', 26, 'VII', '...they enjoyed (26) ______ fruits using clay and paper.', '...họ thích (26) ______ trái cây bằng đất sét và giấy.', [
+        { key: 'A', text: 'make', ipa: '/meɪk/', vi: 'làm' },
+        { key: 'B', text: 'makes', ipa: '/meɪks/', vi: 'làm (số ít)' },
+        { key: 'C', text: 'made', ipa: '/meɪd/', vi: 'đã làm' },
+        { key: 'D', text: 'making', ipa: '/ˈmeɪkɪŋ/', vi: 'làm (V-ing)' }
+      ], 'D', 'enjoy + V-ing → making.', { A: 'sai.', B: 'sai.', C: 'sai.' }),
+      mcq('F', 27, 'VII', '...and (27) ______ easily with our group.', '...và (27) ______ dễ dàng với nhóm.', [
+        { key: 'A', text: 'interacted', ipa: '/ˌɪntərˈæktɪd/', vi: 'đã tương tác' },
+        { key: 'B', text: 'waited', ipa: '/ˈweɪtɪd/', vi: 'đã đợi' },
+        { key: 'C', text: 'celebrated', ipa: '/ˈselɪbreɪtɪd/', vi: 'đã kỷ niệm' },
+        { key: 'D', text: 'decorated', ipa: '/ˈdekəreɪtɪd/', vi: 'đã trang trí' }
+      ], 'A', 'interacted.', { B: 'sai nghĩa.', C: 'sai nghĩa.', D: 'sai nghĩa.' }),
+      mcq('F', 28, 'VII', '...a great (28) ______ for all of us...', '... (28) ______ tuyệt vời cho tất cả...', [
+        { key: 'A', text: 'poster', ipa: '/ˈpəʊstə/', vi: 'áp phích' },
+        { key: 'B', text: 'floor', ipa: '/flɔː/', vi: 'tầng' },
+        { key: 'C', text: 'experience', ipa: '/ɪkˈspɪəriəns/', vi: 'trải nghiệm' },
+        { key: 'D', text: 'building', ipa: '/ˈbɪldɪŋ/', vi: 'tòa nhà' }
+      ], 'C', 'experience.', { A: 'sai.', B: 'sai.', D: 'sai.' }),
+      openQ('F', 29, 'VIII', 'He is a very ______________ boy who loves drawing and painting. (CREATE)', 'Cậu bé rất ______________.', ['creative'], 'creative', 'Tính từ creative.', 'Không dùng create.'),
+      openQ('F', 30, 'VIII', 'The ______________ to Thao Dien school last year was really meaningful. (VISITOR)', '______________ tới trường Thảo Điền.', ['visit'], 'visit', 'Danh từ visit (chuyến thăm).', 'Không dùng visitor (người).'),
+      openQ('F', 31, 'VIII', 'Blind students can learn English ______________ through games and songs. (EASY)', 'Học tiếng Anh ______________.', ['easily'], 'easily', 'Trạng từ easily.', 'Không dùng easy.'),
+      openQ('F', 32, 'VIII', 'She enjoys ______________ with her friends in the school garden. (TALK)', 'Cô ấy thích ______________.', ['talking'], 'talking', 'enjoy + V-ing → talking.', 'Không dùng talk.'),
+      openQ('F', 33, 'VIII', 'My school library has a lot of ______________ books on the shelves. (INTEREST)', 'Nhiều sách ______________.', ['interesting'], 'interesting', 'Tính từ chỉ tính chất sách: interesting.', 'Không dùng interested.'),
+      openQ('F', 34, 'VIII', 'It is important to be ______________ when you talk to elderly people. (POLITELY)', 'Quan trọng là phải ______________.', ['polite'], 'polite', 'Sau "to be" dùng tính từ polite.', 'Không dùng politely.'),
+      openQ('F', 35, 'IX', 'Dictionary [interact]: During the school trip, the volunteers were happy to ______________________ easily.', 'Tình nguyện viên vui khi ______________________ dễ dàng.', ['interact with us', 'interact with students'], 'interact with us', 'Cụm ví dụ từ điển: interact with us.', 'Đúng 3 từ.'),
+      openQ('F', 36, 'IX', 'Dictionary [interact]: Group projects teach students how to ______________________ with their teammates.', 'Dự án nhóm dạy cách ______________________ với đồng đội.', ['interact well'], 'interact well', 'Cụm ví dụ từ điển: interact well.', 'Đúng 2 từ.'),
+      openQ('F', 37, 'X', 'Make question: They grow the flowers in the school garden. → Where ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['where do they grow the flowers'], 'Where do they grow the flowers?', 'Where + do + they + grow the flowers?', 'Nhớ dấu hỏi.'),
+      openQ('F', 38, 'X', 'Make question: Our school year will finish in June. → When ______________?', 'Đặt câu hỏi cho phần gạch chân.', ['when will your school year finish'], 'When will your school year finish?', 'When + will + your school year + finish?', 'Nhớ dấu hỏi.'),
+      openQ('F', 39, 'X', 'Rewrite: The chicken chop is better than the pork chop. → The pork chop is not ______________', 'Viết lại bằng so sánh bằng phủ định.', ['the pork chop is not as good as the chicken chop', 'as good as the chicken chop'], 'The pork chop is not as good as the chicken chop.', 'not as good as.', 'Không dùng better.'),
+      openQ('F', 40, 'X', 'Rewrite: She spent two hours painting fruits using clay. → It took her ______________', 'Viết lại bằng It took sb time to V.', ['it took her two hours to paint fruits using clay'], 'It took her two hours to paint fruits using clay.', 'It took her + thời gian + to V.', 'Không giữ painting.')
+    ];
+
+    // =========================================================================
+    // 5. APP STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'game_ta7_nht_2026_state_v1';
+
+    const state = {
+      exam: 'A',
+      section: 'ALL',
+      mode: 'play', // 'play' | 'study'
+      search: '',
+      score: 0,
+      streak: 0,
+      answers: {}, // id -> { userAnswer, isCorrect }
+      openExplanations: {}, // id -> boolean
+      openInputDrafts: {} // id -> string
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.assign(state, parsed);
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function showToast(message, tone = 'info') {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      const styles = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        warn: 'bg-amber-500 text-slate-950 border-amber-300'
+      };
+      el.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold ${styles[tone] || styles.info}`;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function toggleSound() {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      document.getElementById('soundIcon').textContent = next ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = next ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      if (next) SoundFX.click();
+      showToast(next ? 'Đã bật âm thanh hiệu ứng.' : 'Đã tắt âm thanh hiệu ứng.', 'info');
+    }
+
+    function setExam(examKey) {
+      SoundFX.click();
+      state.exam = examKey;
+      saveState();
+      renderControls();
+      renderQuestions();
+    }
+
+    function setSection(secId) {
+      SoundFX.click();
+      state.section = secId;
+      saveState();
+      renderControls();
+      renderQuestions();
+    }
+
+    function setMode(mode) {
+      SoundFX.click();
+      state.mode = mode;
+      saveState();
+      renderControls();
+      renderQuestions();
+      showToast(mode === 'study' ? 'Chế độ học: Đã mở sẵn dịch & giải thích dưới mỗi câu.' : 'Chế độ chơi tương tác: Trả lời để ghi XP & chuỗi đúng!', 'info');
+    }
+
+    function handleSearch(val) {
+      state.search = val.trim().toLowerCase();
+      renderQuestions();
+    }
+
+    function toggleSingleExplanation(id) {
+      SoundFX.click();
+      const current = isExplanationVisible(id);
+      state.openExplanations[id] = !current;
+      saveState();
+      renderQuestions();
+    }
+
+    function toggleAllExplanations() {
+      SoundFX.click();
+      const visibleQs = getFilteredQuestions();
+      if (!visibleQs.length) return;
+      const allOpen = visibleQs.every((q) => isExplanationVisible(q.id));
+      visibleQs.forEach((q) => {
+        state.openExplanations[q.id] = !allOpen;
+      });
+      saveState();
+      renderQuestions();
+      showToast(!allOpen ? 'Đã mở toàn bộ dịch & giải thích.' : 'Đã thu gọn dịch & giải thích.', 'info');
+    }
+
+    function isExplanationVisible(id) {
+      if (state.mode === 'study') return true;
+      if (typeof state.openExplanations[id] === 'boolean') return state.openExplanations[id];
+      return Boolean(state.answers[id]);
+    }
+
+    function normalizeText(s) {
+      return (s || '')
+        .toLowerCase()
+        .replace(/[’']/g, '')
+        .replace(/[.,!?;:()\-–—]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function submitMCQ(qId, key) {
+      const q = ALL_QUESTIONS.find((item) => item.id === qId);
+      if (!q || state.answers[qId]) return;
+      const isCorrect = key === q.answer;
+      state.answers[qId] = { userAnswer: key, isCorrect };
+      state.openExplanations[qId] = true;
+
+      if (isCorrect) {
+        state.streak += 1;
+        const bonus = Math.min(state.streak - 1, 5) * 2;
+        state.score += 10 + bonus;
+        SoundFX.correct(state.streak);
+        showToast(`Chính xác! +${10 + bonus} XP (Chuỗi ${state.streak})`, 'success');
+      } else {
+        state.streak = 0;
+        SoundFX.wrong();
+        showToast(`Chưa đúng — Đáp án đúng là ${q.answer}. Xem giải thích bên dưới!`, 'warn');
+      }
+      saveState();
+      updateHUD();
+      renderQuestions();
+    }
+
+    function submitOpen(qId) {
+      const q = ALL_QUESTIONS.find((item) => item.id === qId);
+      if (!q || state.answers[qId]) return;
+      const inputEl = document.getElementById(`input-${qId}`);
+      const raw = inputEl ? inputEl.value : (state.openInputDrafts[qId] || '');
+      const normUser = normalizeText(raw);
+      if (!normUser) {
+        showToast('Hãy nhập câu trả lời trước khi kiểm tra!', 'warn');
+        return;
+      }
+      const isCorrect = q.accepts.some((acc) => normalizeText(acc) === normUser);
+      state.answers[qId] = { userAnswer: raw.trim(), isCorrect };
+      state.openExplanations[qId] = true;
+
+      if (isCorrect) {
+        state.streak += 1;
+        const bonus = Math.min(state.streak - 1, 5) * 2;
+        state.score += 15 + bonus;
+        SoundFX.correct(state.streak);
+        showToast(`Tuyệt vời! +${15 + bonus} XP`, 'success');
+      } else {
+        state.streak = 0;
+        SoundFX.wrong();
+        showToast(`Đáp án gợi ý: ${q.displayAnswer}`, 'warn');
+      }
+      saveState();
+      updateHUD();
+      renderQuestions();
+    }
+
+    function resetProgress() {
+      SoundFX.click();
+      state.score = 0;
+      state.streak = 0;
+      state.answers = {};
+      state.openExplanations = {};
+      state.openInputDrafts = {};
+      saveState();
+      updateHUD();
+      renderQuestions();
+      showToast('Đã đặt lại toàn bộ điểm XP và tiến độ.', 'info');
+    }
+
+    // =========================================================================
+    // 6. RENDERING
+    // =========================================================================
+    function getFilteredQuestions() {
+      return ALL_QUESTIONS.filter((q) => {
+        if (state.exam !== 'ALL' && q.exam !== state.exam) return false;
+        if (state.section !== 'ALL' && q.sec !== state.section) return false;
+        if (state.search) {
+          const hay = [
+            q.prompt,
+            q.viPrompt,
+            q.whyChosen,
+            ...(q.options || []).map((o) => `${o.text} ${o.ipa} ${o.vi}`)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateHUD() {
+      const total = ALL_QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter((id) => state.answers[id].isCorrect).length;
+      const accuracy = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progressPct = total ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('hudScore').textContent = state.score;
+      document.getElementById('hudStreak').textContent = `${state.streak} 🔥`;
+      document.getElementById('hudAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('hudAnswered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('hudProgressPct').textContent = `${progressPct}%`;
+      document.getElementById('hudProgressBar').style.width = `${progressPct}%`;
+    }
+
+    function renderControls() {
+      const examTabs = document.getElementById('examTabs');
+      const examKeys = ['A', 'B', 'C', 'D', 'E', 'F', 'ALL'];
+      examTabs.innerHTML = examKeys.map((key) => {
+        const active = state.exam === key;
+        const label = key === 'ALL' ? 'Tất cả 6 đề (240 câu)' : `${EXAMS_META[key].title} (40 câu)`;
+        return `
+          <button
+            type="button"
+            onclick="setExam('${key}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border transition ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+            }"
+          >${label}</button>`;
+      }).join('');
+
+      const sectionFilters = document.getElementById('sectionFilters');
+      sectionFilters.innerHTML = SECTIONS.map((s) => {
+        const active = state.section === s.id;
+        return `
+          <button
+            type="button"
+            onclick="setSection('${s.id}')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap border transition ${
+              active
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }"
+          >${s.label}</button>`;
+      }).join('');
+
+      const playBtn = document.getElementById('modePlayBtn');
+      const studyBtn = document.getElementById('modeStudyBtn');
+      playBtn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+        state.mode === 'play'
+          ? 'bg-amber-400 text-slate-950 border-amber-500'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+      }`;
+      studyBtn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+        state.mode === 'study'
+          ? 'bg-emerald-600 text-white border-emerald-600'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+      }`;
+    }
+
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      const summary = document.getElementById('examSummaryCard');
+      const container = document.getElementById('questionsContainer');
+
+      if (state.exam === 'ALL') {
+        summary.innerHTML = `
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Tổng hợp 6 đề kiểm tra (Đề A – Đề F • 240 câu)</h2>
+            <p class="text-sm text-slate-600">Đang hiển thị <strong>${filtered.length}</strong> câu hỏi theo bộ lọc hiện tại.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+            Mỗi câu có dịch, IPA &amp; giải thích ở ngay bên dưới
+          </span>`;
+      } else {
+        const meta = EXAMS_META[state.exam];
+        summary.innerHTML = `
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">${meta.title} — ${meta.subtitle}</h2>
+            <p class="text-sm text-slate-600">${meta.focus} • Đang hiển thị <strong>${filtered.length}</strong> câu.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+            Trường THCS Nguyễn Hữu Thọ • 2026–2027
+          </span>`;
+      }
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <p class="text-slate-600 font-semibold">Không tìm thấy câu hỏi phù hợp với bộ lọc.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const ansState = state.answers[q.id];
+        const showExp = isExplanationVisible(q.id);
+        const secLabel = (SECTIONS.find((s) => s.id === q.sec) || {}).label || q.sec;
+
+        const statusBadge = ansState
+          ? (ansState.isCorrect
+              ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Đúng</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Chưa đúng</span>')
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Chưa làm</span>';
+
+        const signBlock = q.sign
+          ? `<div class="my-3 p-3 rounded-xl bg-slate-50 border border-slate-200 inline-flex items-center gap-4">${renderSignSVG(q.sign)}<span class="text-xs text-slate-600 font-medium">Quan sát biển báo minh họa trước khi chọn đáp án.</span></div>`
+          : '';
+
+        let interactionHTML = '';
+        if (q.type === 'mcq') {
+          interactionHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${q.options.map((opt) => {
+                let btnClass = 'bg-white border-slate-300 text-slate-800 hover:border-indigo-400';
+                if (ansState) {
+                  if (opt.key === q.answer) {
+                    btnClass = 'opt-correct bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+                  } else if (opt.key === ansState.userAnswer && !ansState.isCorrect) {
+                    btnClass = 'opt-wrong bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+                  } else {
+                    btnClass = 'bg-slate-50 border-slate-200 text-slate-500 opacity-80';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    ${ansState ? 'disabled' : `onclick="submitMCQ('${q.id}', '${opt.key}')"`}
+                    class="option-btn text-left p-3.5 rounded-xl border font-medium flex items-center gap-3 ${btnClass}"
+                  >
+                    <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${opt.key}</span>
+                    <div class="min-w-0 font-semibold text-sm">${highlightPronunciation(q, opt.text)}</div>
+                  </button>`;
+              }).join('')}
+            </div>`;
+        } else {
+          const draft = state.openInputDrafts[q.id] || '';
+          const val = ansState ? ansState.userAnswer : draft;
+          interactionHTML = `
+            <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="input-${q.id}"
+                type="text"
+                ${ansState ? 'disabled' : ''}
+                value="${escapeAttr(val)}"
+                oninput="state.openInputDrafts['${q.id}'] = this.value; saveState();"
+                onkeydown="if(event.key==='Enter'){submitOpen('${q.id}');}"
+                placeholder="Nhập đáp án của bạn..."
+                class="flex-1 px-4 py-2.5 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                  ansState
+                    ? (ansState.isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950')
+                    : 'bg-white border-slate-300 text-slate-900'
+                }"
+              />
+              <button
+                type="button"
+                ${ansState ? 'disabled' : `onclick="submitOpen('${q.id}')"`}
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-sm font-bold transition shrink-0"
+              >
+                ${ansState ? 'Đã kiểm tra' : 'Kiểm tra đáp án'}
+              </button>
+            </div>`;
+        }
+
+        // Mandatory below-question translation, IPA, why-chosen, why-not-chosen drawer
+        const whyNotItems = q.type === 'mcq'
+          ? Object.entries(q.whyNot || {})
+              .filter(([k]) => k !== q.answer)
+              .map(([k, reason]) => `<li class="text-xs sm:text-sm text-slate-700"><strong class="text-rose-700">Loại ${k}:</strong> ${escapeHTML(reason)}</li>`)
+              .join('')
+          : `<li class="text-xs sm:text-sm text-slate-700"><strong class="text-rose-700">Lưu ý lỗi sai:</strong> ${escapeHTML(q.whyNot || '')}</li>`;
+
+        const ipaTableHTML = q.type === 'mcq'
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+              ${q.options.map((o) => `
+                <div class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs flex items-center justify-between gap-2">
+                  <span><strong class="text-indigo-700">${o.key}.</strong> ${highlightPronunciation(q, o.text)} <span class="text-slate-500 font-medium">${escapeHTML(o.ipa)}</span></span>
+                  <span class="font-semibold text-slate-800 text-right">${escapeHTML(o.vi)}</span>
+                </div>`).join('')}
+            </div>`
+          : `<div class="mt-2 px-3 py-2 rounded-lg bg-white border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+              <strong>Đáp án chuẩn:</strong> ${escapeHTML(q.displayAnswer)}
+            </div>`;
+
+        const explanationDrawer = showExp
+          ? `
+            <div class="explanation-drawer mt-4 bg-indigo-50/70 rounded-xl p-4 space-y-3 border border-indigo-100">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-800">
+                  📘 Dịch câu hỏi, Phiên âm &amp; Giải thích chi tiết (Đáp án: ${q.type === 'mcq' ? q.answer : escapeHTML(q.displayAnswer)})
+                </div>
+              </div>
+              <div class="text-sm text-slate-900 bg-white px-3.5 py-2.5 rounded-lg border border-indigo-100">
+                <strong class="text-indigo-700">Dịch câu hỏi:</strong> ${escapeHTML(q.viPrompt)}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-700 uppercase">Phiên âm &amp; Dịch nghĩa các lựa chọn:</div>
+                ${ipaTableHTML}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3">
+                  <div class="text-xs font-extrabold text-emerald-900 mb-1">✓ Vì sao chọn đáp án đúng</div>
+                  <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">${escapeHTML(q.whyChosen)}</p>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+                  <div class="text-xs font-extrabold text-rose-900 mb-1">✕ Vì sao không chọn các đáp án còn lại</div>
+                  <ul class="space-y-1 list-disc list-inside">${whyNotItems}</ul>
+                </div>
+              </div>
+            </div>`
+          : '';
+
+        return `
+          <article class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Đề ${q.exam} • Câu ${q.num}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHTML(secLabel)}</span>
+                ${statusBadge}
+              </div>
+              <button
+                type="button"
+                onclick="toggleSingleExplanation('${q.id}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition"
+              >
+                ${showExp ? '▲ Ẩn dịch & giải thích' : '▼ Hiện dịch & giải thích'}
+              </button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-3 leading-snug">${escapeHTML(q.prompt)}</h3>
+            ${signBlock}
+            ${interactionHTML}
+            ${explanationDrawer}
+          </article>`;
+      }).join('');
+    }
+
+    function highlightPronunciation(q, text) {
+      const safe = escapeHTML(text);
+      const map = {
+        'A-1': ['i'], 'A-2': ['or'], 'A-3': ['y'], 'A-4': ['a'], 'A-18': ['ei'], 'A-19': ['ey'],
+        'B-1': ['ed'], 'B-2': ['er'], 'B-3': ['a'], 'B-4': ['g'], 'B-18': ['o'], 'B-19': ['ch'],
+        'C-1': ['s'], 'C-2': ['ed'], 'C-3': ['ea'], 'C-4': ['a'], 'C-18': ['th'], 'C-19': ['t'],
+        'D-1': ['ch'], 'D-2': ['g'], 'D-3': ['j', 'ch'], 'D-4': ['ch'], 'D-18': ['ch'], 'D-19': ['g'],
+        'E-1': ['ch'], 'E-2': ['g'], 'E-3': ['j', 'ch'], 'E-4': ['ch'], 'E-18': ['ch'], 'E-19': ['g'],
+        'F-1': ['g', 'j'], 'F-2': ['ch'], 'F-3': ['ch'], 'F-4': ['j', 'g'], 'F-18': ['ch'], 'F-19': ['j', 'g']
+      };
+      const patterns = map[q.id];
+      if (!patterns) return safe;
+      for (const p of patterns) {
+        const re = new RegExp(p, 'i');
+        if (re.test(safe)) {
+          return safe.replace(re, (m) => `<span class="hl-under">${m}</span>`);
+        }
+      }
+      return safe;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, '&#39;');
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHUD();
+      renderControls();
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
